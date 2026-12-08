@@ -416,7 +416,7 @@ body{padding-left:var(--rail-width)}
 </style>
 <script>
 (()=>{
-const DEFAULT_URL='https://docs.google.com/document/d/e/2PACX-1vTAAsEm-mbkz1bH7HHjm7W_AMkRSD_j0Ggcd7gYJbSQw3ht3z2uqULmIIAdNrulHW9QtGvK7UEX3UfS/pub?embedded=true';
+const DEFAULT_URL='https://docs.google.com/document/d/1YlHfEIQySE00AwPmsq6RhqaoPIeFkw4wnYfSg0xhEs8/preview';
 const KEY='campaignPublishedEmbedV9';const by=id=>document.getElementById(id);let current=DEFAULT_URL;
 function valid(raw){try{let u=new URL(raw);if(u.origin!=='https://docs.google.com'||!/^\/document\/d\/e\/[A-Za-z0-9_-]+\/pub\/?$/.test(u.pathname))return null;u.search='?embedded=true';u.hash='';return u.href;}catch(e){return null;}}
 try{current=valid(localStorage.getItem(KEY))||DEFAULT_URL;}catch(e){}
