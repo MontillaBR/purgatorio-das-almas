@@ -1,0 +1,7 @@
+FICHA - PURGATÓRIO DAS ALMAS
+
+Opção local (Windows, requer Python instalado): extraia o ZIP inteiro, execute Iniciar Windows.bat e recarregue http://localhost:8765/index.html no Chrome se necessário. Clique no ícone Instalar aplicativo na barra lateral ou use o menu do Chrome.
+
+Opção para distribuir: publique todos os arquivos da pasta em hospedagem estática HTTPS (por exemplo GitHub Pages). Compartilhe o endereço index.html.
+
+A ficha pode funcionar offline após o primeiro carregamento completo e registro do service worker. O documento externo continua dependente de internet. Dados de fichas HTML antigas não migram automaticamente entre origens: exporte JSON na antiga e importe na nova.
