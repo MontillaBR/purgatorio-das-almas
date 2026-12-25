@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>C4Quest — Campanhas</title>
+<title>C4Quest 10.3 — Campanhas</title>
 <meta name="claude:search" content="Jogo solo de RPG que une as regras do C4 e do NoteQuest, de Tiago Junges. Escolha uma campanha (fantasia medieval, caçadores do sobrenatural ou fronteira espacial), crie um aventureiro com espécie, poderes e equipamento, explore um mapa hexagonal, visite cidades com NPCs e desça masmorras com luz limitada até o chefe. Parecido com um dungeon crawler em texto.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Alegreya+Sans:wght@400;700&display=swap">
@@ -794,14 +794,348 @@ body[data-view=game] #app .compact91:is(:focus-within,:hover) #log{max-height:40
  #app .viewport91 #maze-view .tip91{display:none}
 }
 </style>
-</head>
+<style>:root{--quest-accent:#e8c079;--quest-edge:#ffffff26;--quest-muted:#b6becb;--quest-inset:#10151e}
+body[data-view=game] #app .game-layout[class]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"play"!important;gap:0!important}
+#game-header[hidden],#game-header[data-full=yes] .game-campaign-info,#game-header .action-text,#game-header[data-full=no] #hudUX{display:none!important}
+#game-header{padding:6px 10px!important;gap:12px!important;min-height:0!important;align-items:center;flex-wrap:nowrap!important}
+#game-header .game-brand h1{font-size:23px!important;color:var(--quest-accent)!important}
+#game-header .game-actions,.barsUX,.goodsUX,.linksUX,.vitUX,.resUX,#hudUX,#hudUX button,.bookTopUX,.bookTopUX nav,#bookUX button,.goalUX{display:flex;align-items:center;gap:7px}
+#hudUX{flex:1;justify-content:space-around;gap:15px;font-variant-numeric:tabular-nums;font-size:14px;line-height:1.15}
+.barsUX{flex:1;max-width:410px;gap:18px}.vitUX{flex:1;--bar:#ff6876}.enUX{--bar:#57c4ff}.vitUX svg{color:var(--bar);fill:color-mix(in srgb,var(--bar) 23%,transparent)}
+.vitUX div{flex:1}.vitUX small{font-weight:500;color:#ced1da;font-size:12px}.vitUX i{margin-top:4px;display:block;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--bar) var(--v),#ffffff1a var(--v));box-shadow:0 0 9px color-mix(in srgb,var(--bar) 14%,transparent)}
+.goodsUX{gap:clamp(10px,1.7vw,34px);padding-inline:1vw;border-inline:1px solid var(--quest-edge)}.resUX{font-weight:750}.resUX svg,.linksUX svg,.goalUX svg,.eyUX{color:var(--quest-accent)}.resUX small{display:block;font-size:10px;color:var(--quest-muted);margin-bottom:2px}.lowUX,.lowUX svg{color:#ff9373}
+#game-header button:not([hidden]),#bookUX button{background:#ffffff06;box-shadow:none;border:1px solid var(--quest-edge);border-radius:8px;padding:7px 10px;color:#edf0f6;letter-spacing:0;text-transform:none;min-height:36px;font:650 13px system-ui;justify-content:center;transform:none;width:auto;white-space:normal}
+#game-header .icon-action:not([hidden]){min-width:36px;width:36px;padding:6px}
+#game-header button:not([hidden]):hover,#bookUX button:hover,#bookUX button[aria-pressed=true]{border-color:var(--quest-accent);color:var(--quest-accent);background-color:color-mix(in srgb,var(--quest-accent) 10%,#0e111c)}
+#hudUX kbd{border:1px solid #ffffff30;color:#c7c9d2;font:11px monospace;padding:1px 4px;border-radius:4px}
+#bookUX{width:min(1020px,96vw);max-width:none;max-height:94vh;max-height:94dvh;margin:auto;padding:0;color:#f2f3f8;background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--quest-accent) 8%,transparent),transparent 63%),#0e131d;border:1px solid var(--quest-edge);border-radius:17px;box-shadow:0 30px 85px #000b;font:14px/1.45 system-ui;overflow:auto;overscroll-behavior:contain;text-align:left}
+#bookUX::backdrop{background:#040811ca;backdrop-filter:blur(8px)}
+.bookTopUX{position:sticky;top:0;z-index:5;justify-content:space-between;background:#101520fa;padding:12px 20px;border-bottom:1px solid var(--quest-edge)}.bookTopUX strong{font-size:20px;letter-spacing:-1px;color:var(--quest-accent)}.bookTopUX strong span{color:white}
+#bookUX .bookTopUX>button{font-size:22px;padding:0;width:36px}
+.bagUX,.detailsUX,.heroUX{padding:clamp(16px,2.6vw,36px);min-width:0;overflow-wrap:anywhere}
+.eyUX,#bookUX h3{font:750 11px/1.5 system-ui;text-transform:uppercase;letter-spacing:.14em}
+#bookUX h2{font:700 clamp(26px,3vw,40px)/1.14 Georgia,serif;text-transform:none;letter-spacing:-.025em;border:none;margin:5px 0 16px;padding:0;color:#fff7e6;text-shadow:none}
+body:not([data-campaign=masmorras]) #bookUX h2{font-family:system-ui}
+#bookUX h3{color:var(--quest-accent);margin:18px 0 9px;padding:0 0 7px;border-bottom:1px solid var(--quest-edge)}
+#bookUX p,#bookUX small{color:var(--quest-muted);font-size:13px}#bookUX p{margin:14px 0 0}
+.sheetUX,.bagColsUX,.sheetColsUX,.valuesUX{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sheetUX{grid-template-columns:35% minmax(0,1fr);gap:0}.heroUX{text-align:center;display:flex;align-items:center;flex-direction:column;background:linear-gradient(#0a101ad9,#0a111a73 55%,#080c14ed),var(--game-art) center/cover;border-right:1px solid var(--quest-edge)}
+#bookUX .heroUX h2{margin-bottom:2px}.modelUX{flex:1;display:grid;place-items:center;position:relative;isolation:isolate;width:100%;min-height:260px}
+.modelUX:before{content:"";position:absolute;width:91%;aspect-ratio:1;border:1px solid color-mix(in srgb,var(--quest-accent) 52%,transparent);background:radial-gradient(var(--quest-accent),transparent 69%);opacity:.45;border-radius:50%;z-index:-1;outline:1px solid var(--quest-edge);outline-offset:8px}
+.modelUX svg{width:100%;height:clamp(260px,43vh,430px);filter:drop-shadow(0 10px 9px #03050a99)}
+.sheetColsUX{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.bagColsUX{grid-template-columns:30% minmax(0,1fr);gap:32px}
+#bookUX .hud-item{margin-bottom:8px;min-height:56px}#bookUX .hud-item small{font-size:11px}#bookUX .hud-skill{font-size:14px;padding:8px 0}#bookUX .hud-metric strong{font-size:22px}#bookUX .hud-metric span{font-size:12px}.goalUX{margin-top:22px;padding:15px 0 0;border-top:1px solid var(--quest-edge);flex-wrap:wrap}.goalUX progress{accent-color:var(--quest-accent);height:7px;flex:1;min-width:70px}
+#bookUX .pack45{font-size:14px}#bookUX .inventory-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px;align-items:center}
+#bookUX .itemUX{display:grid;grid-template-columns:42px minmax(0,1fr);gap:2px 10px;align-items:center}
+.itemUX .qicon{width:42px;height:42px;grid-row:span 2;color:var(--quality,#bec7d8);background:#ffffff06;border:1px solid currentColor;border-radius:8px;padding:9px}
+[data-quality="2"]{--quality:#75d7c1}[data-quality="3"]{--quality:#cfa1ff}#bookUX .itemUX small{font-size:12px;margin:0}
+#bookUX .inventory-actions button:first-child,#bookUX .heroUX button{background:var(--quest-accent);color:#11151d}
+#app :is(.screen-dead,.screen-trap,.screen-finish) .play-column>.panel:first-child{max-width:720px;width:100%;margin:6vh auto 0;padding:clamp(20px,4vw,48px);background:linear-gradient(#090e18a8,#090e18f7 65%),var(--dungeon-art) center/cover;text-align:center;border-top:3px solid var(--quest-accent)}
+#app :is(.screen-dead,.screen-trap,.screen-finish) .opts{justify-content:center}
+#app .screen-prep .play-column{max-width:1100px;margin:auto;width:100%}
+@media(max-width:1150px){#hudUX kbd,.resUX small,#game-header[data-full=yes] .game-brand{display:none}.goodsUX{gap:12px}}
+@media(max-width:890px){.linksUX button span{display:none}#hudUX,.barsUX,#game-header{gap:7px!important}#hudUX button{padding:6px!important}.bagColsUX{gap:14px}.bookTopUX strong{display:none}}
+@media(max-width:740px){
+#game-header[data-full=yes]{display:grid!important;grid-template-columns:1fr auto;gap:5px!important}
+#game-header[hidden][data-full=yes]{display:none!important}
+#hudUX{display:contents}.barsUX{grid-column:1/-1;max-width:none;gap:16px!important}.goodsUX{grid-row:2;grid-column:1/-1;justify-self:start;border:0;gap:7px;padding:0}.resUX,.vitUX{gap:3px;font-size:12px}.vitUX div{display:flex;align-items:center;gap:6px}.vitUX i{flex:1;margin:0}.vitUX small{font-size:10px}.linksUX{grid-column:1;grid-row:2;justify-self:end}
+#game-header .game-actions{gap:4px;grid-column:2;grid-row:2}.linksUX{gap:4px}#game-header button:not([hidden]){min-height:31px!important;padding:3px!important;font-size:11px}#game-header .icon-action:not([hidden]),#hudUX button{width:30px!important;min-width:30px!important}#game-header svg{width:16px;height:16px}.game-campaign-info{display:none}
+.sheetUX,.sheetColsUX,.bagColsUX{grid-template-columns:1fr;gap:0}.modelUX{min-height:0}.modelUX svg{height:194px}.modelUX:before{width:150px}.bookTopUX{padding:7px;gap:3px}.bookTopUX nav{gap:3px}#bookUX .bookTopUX button{font-size:12px;padding:5px}.bookTopUX nav svg{display:none}
+#bookUX .inventory-entry{grid-template-columns:minmax(0,1fr)}.valuesUX{gap:6px}#bookUX .groupsUX button span{display:none}#bookUX .groupsUX button,#bookUX .worldsUX button{font-size:11px;padding:5px;overflow-wrap:anywhere}.groupsUX h3{letter-spacing:0!important;font-size:10px!important}
+}
+@media(max-width:390px){.goodsUX{gap:4px}.resUX{font-size:11px}#game-header .resUX svg{width:13px}.linksUX{gap:2px}#game-header .game-actions{gap:2px}#game-header .icon-action:not([hidden]),#hudUX button{width:26px!important;min-width:26px!important}}
+body:has(#bookUX[open]){overflow:hidden}
+#game-header button[hidden],#save-status:empty{display:none!important}
+#game-header .linksUX button:focus-visible,#bookUX button:focus-visible{outline:2px solid var(--quest-accent);outline-offset:2px}
+#bookUX .inventory-actions{flex-wrap:wrap}
+@media(max-width:740px){#game-header[data-full=no] .game-actions{grid-row:1}}
+@media(max-width:365px){#game-header[data-full=yes]{padding-inline:2px!important}.goodsUX{gap:4px}.resUX{gap:1px}}
+</style><style>
+.spin10{display:flex;gap:5px;margin-bottom:10px;align-items:center;justify-content:center}
+#bookUX .spin10 button{font-size:12px;padding:5px 9px;border-color:var(--quest-edge);background:#101722f5;color:var(--quest-accent)}
+#bookUX .heroUX .modelUX{flex:0 1 auto;margin:16px 0}
+#bookUX .heroUX{justify-content:center}
+.slots10>div{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.slots10>div>div{border-radius:5px;border-left:2px solid #34404c;background:#ffffff05;padding:5px 10px}
+.slots10 b{display:block;font-size:12px;color:#91a0ab;font-weight:500}
+.slots10 div.on{border-color:var(--quest-accent)}.slots10 .on b{color:#f8f5ed}.slots10 .broken b{color:#ff8e82}
+#bookUX .slots10 small{font-size:10px;letter-spacing:.07em;text-transform:uppercase}
+.shop10 summary{color:var(--quest-accent);cursor:pointer;padding:10px 0}
+.shop10 small{color:var(--quest-muted)}
+@media(min-width:741px){#bookUX .sheetUX .heroUX{align-self:start;position:sticky;top:62px;min-height:min(710px,80dvh)}}
+</style><script type="application/json" id="c4-config-v1">{
+  "versao": 1,
+  "combate": {
+    "punhos": 1.9,
+    "especial": 8,
+    "extraChefe": 0.4,
+    "desgasteEvento": 10,
+    "desgasteVisual": 1
+  },
+  "itens": {
+    "medieval.A1": {
+      "nome": "Faca",
+      "preco": 4,
+      "bonus": 1,
+      "raridade": 2,
+      "alcance": 2.1,
+      "desgaste": 2
+    },
+    "medieval.A2": {
+      "nome": "Espada",
+      "preco": 6,
+      "bonus": 2,
+      "raridade": 2,
+      "alcance": 2.7,
+      "desgaste": 2
+    },
+    "medieval.A3": {
+      "nome": "Montante",
+      "preco": 12,
+      "bonus": 3,
+      "raridade": 3,
+      "alcance": 3.4,
+      "desgaste": 2
+    },
+    "medieval.A4": {
+      "nome": "Espada Mágica",
+      "preco": 20,
+      "bonus": 4,
+      "raridade": 3,
+      "alcance": 2.7,
+      "desgaste": 2
+    },
+    "medieval.D1": {
+      "nome": "Couro",
+      "preco": 4,
+      "bonus": 1,
+      "raridade": 2,
+      "desgasteBase": 2,
+      "desgasteMax": 8
+    },
+    "medieval.D2": {
+      "nome": "Cota de Malha",
+      "preco": 6,
+      "bonus": 2,
+      "raridade": 2,
+      "desgasteBase": 2,
+      "desgasteMax": 8
+    },
+    "medieval.D3": {
+      "nome": "Armadura Completa",
+      "preco": 12,
+      "bonus": 3,
+      "raridade": 3,
+      "desgasteBase": 2,
+      "desgasteMax": 8
+    },
+    "medieval.D4": {
+      "nome": "Armadura Mágica",
+      "preco": 20,
+      "bonus": 4,
+      "raridade": 3,
+      "desgasteBase": 2,
+      "desgasteMax": 8
+    },
+    "sobrenatural.A1": {
+      "nome": "Bastão de Ferro",
+      "preco": 4,
+      "bonus": 1,
+      "raridade": 2,
+      "alcance": 2.7,
+      "desgaste": 2
+    },
+    "sobrenatural.A2": {
+      "nome": "Espingarda de Sal",
+      "preco": 6,
+      "bonus": 2,
+      "raridade": 2,
+      "alcance": 5,
+      "desgaste": 2
+    },
+    "sobrenatural.A3": {
+      "nome": "Escopeta Abençoada",
+      "preco": 12,
+      "bonus": 3,
+      "raridade": 3,
+      "alcance": 5.5,
+      "desgaste": 2
+    },
+    "sobrenatural.A4": {
+      "nome": "Faca Mágica",
+      "preco": 20,
+      "bonus": 4,
+      "raridade": 3,
+      "alcance": 2.1,
+      "desgaste": 2
+    },
+    "sobrenatural.D1": {
+      "nome": "Sobretudo Reforçado",
+      "preco": 4,
+      "bonus": 1,
+      "raridade": 2,
+      "desgasteBase": 2,
+      "desgasteMax": 8
+    },
+    "sobrenatural.D2": {
+      "nome": "Colete de Kevlar",
+      "preco": 6,
+      "bonus": 2,
+      "raridade": 2,
+      "desgasteBase": 2,
+      "desgasteMax": 8
+    },
+    "sobrenatural.D3": {
+      "nome": "Armadura Exorcista",
+      "preco": 12,
+      "bonus": 3,
+      "raridade": 3,
+      "desgasteBase": 2,
+      "desgasteMax": 8
+    },
+    "sobrenatural.D4": {
+      "nome": "Armadura Abençoada",
+      "preco": 20,
+      "bonus": 4,
+      "raridade": 3,
+      "desgasteBase": 2,
+      "desgasteMax": 8
+    },
+    "estelar.A1": {
+      "nome": "Pistola Laser",
+      "preco": 4,
+      "bonus": 1,
+      "raridade": 2,
+      "alcance": 7,
+      "desgaste": 2
+    },
+    "estelar.A2": {
+      "nome": "Rifle de Plasma",
+      "preco": 6,
+      "bonus": 2,
+      "raridade": 2,
+      "alcance": 10,
+      "desgaste": 2
+    },
+    "estelar.A3": {
+      "nome": "Metralhadora Pesada",
+      "preco": 12,
+      "bonus": 3,
+      "raridade": 3,
+      "alcance": 7.5,
+      "desgaste": 2
+    },
+    "estelar.A4": {
+      "nome": "Canhão de Íons",
+      "preco": 20,
+      "bonus": 4,
+      "raridade": 3,
+      "alcance": 9,
+      "desgaste": 2
+    },
+    "estelar.D1": {
+      "nome": "Traje Reforçado",
+      "preco": 4,
+      "bonus": 1,
+      "raridade": 2,
+      "desgasteBase": 2,
+      "desgasteMax": 8
+    },
+    "estelar.D2": {
+      "nome": "Colete Balístico",
+      "preco": 6,
+      "bonus": 2,
+      "raridade": 2,
+      "desgasteBase": 2,
+      "desgasteMax": 8
+    },
+    "estelar.D3": {
+      "nome": "Armadura de Combate",
+      "preco": 12,
+      "bonus": 3,
+      "raridade": 3,
+      "desgasteBase": 2,
+      "desgasteMax": 8
+    },
+    "estelar.D4": {
+      "nome": "Escudo de Energia",
+      "preco": 20,
+      "bonus": 4,
+      "raridade": 3,
+      "desgasteBase": 2,
+      "desgasteMax": 8
+    }
+  },
+  "visuais": {
+    "kit0": {
+      "nomes": "Elmo de sentinela / Chapéu de caçador / Capacete orbital",
+      "preco": 4,
+      "carga": 1,
+      "raridade": 2
+    },
+    "kit1": {
+      "nomes": "Máscara de couro / Respirador de campo / Filtro de atmosfera",
+      "preco": 3,
+      "carga": 0.5,
+      "raridade": 2
+    },
+    "kit2": {
+      "nomes": "Óculos de alquimista / Óculos de investigação / Implante óptico",
+      "preco": 3,
+      "carga": 0.5,
+      "raridade": 2
+    },
+    "kit3": {
+      "nomes": "Braçadeiras de bronze / Luvas de perícia / Manoplas de plasma",
+      "preco": 3,
+      "carga": 0.5,
+      "raridade": 2
+    },
+    "kit4": {
+      "nomes": "Grevas de cavaleiro / Calça de contenção / Perneiras blindadas",
+      "preco": 4,
+      "carga": 1,
+      "raridade": 2
+    },
+    "kit5": {
+      "nomes": "Botas de vigia / Coturnos de trilha / Botas magnéticas",
+      "preco": 3,
+      "carga": 0.5,
+      "raridade": 2
+    },
+    "kit6": {
+      "nomes": "Mochila de viagem / Mochila de investigação / Mochila propulsora",
+      "preco": 4,
+      "carga": 1,
+      "raridade": 2
+    },
+    "kit7": {
+      "nomes": "Capa escarlate / Rádio de patrulha / Reator dorsal",
+      "preco": 3,
+      "carga": 0.5,
+      "raridade": 2
+    },
+    "kit8": {
+      "nomes": "Escudo do reino / Detector espectral / Escudo de fótons",
+      "preco": 5,
+      "carga": 1,
+      "raridade": 3
+    },
+    "kit9": {
+      "nomes": "Selo de âmbar / Talismã de proteção / Módulo de navegação",
+      "preco": 2,
+      "carga": 0.5,
+      "raridade": 2
+    }
+  }
+}</script></head>
 <body>
 <main>
-<header id="game-header" hidden><div class="game-brand"><h1>C4<span>Quest</span></h1><div class="game-campaign-info"><p id="game-campaign"></p><p id="game-section"></p></div></div><div class="game-actions"><button type="button" id="dungeon-touch-toggle" class="icon-action dungeon-touch-toggle" aria-label="Ativar movimentação por touch" title="Movimentação touch: desligada" aria-pressed="false" hidden><span class="touch-switch-glyph" aria-hidden="true">◉</span></button><button type="button" id="save-button" class="icon-action save-game" aria-label="Salvar jogo" title="Salvar jogo"></button><button type="button" id="home-button" class="icon-action" aria-label="Voltar ao início" title="Voltar ao início"></button></div></header>
+<header id="game-header" hidden><div class="game-brand"><h1>C4<span>Quest</span></h1><div class="game-campaign-info"><p id="game-campaign"></p><p id="game-section"></p></div></div><div id="hudUX"></div><div class="game-actions"><button type="button" id="dungeon-touch-toggle" class="icon-action dungeon-touch-toggle" aria-label="Ativar movimentação por touch" title="Movimentação touch: desligada" aria-pressed="false" hidden><span class="touch-switch-glyph" aria-hidden="true">◉</span></button><button type="button" id="save-button" class="icon-action save-game" aria-label="Salvar jogo" title="Salvar jogo"></button><button type="button" id="home-button" class="icon-action" aria-label="Voltar ao início" title="Voltar ao início"></button></div></header>
 <p id="save-status" role="status" aria-live="polite" hidden></p>
 <div id="app"></div>
 </main>
-<dialog id="quest-dialog" class="quest-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description"><h2 id="dialog-title"></h2><p id="dialog-description"></p><div id="dialog-buttons" class="dialog-buttons"></div><p id="dialog-error" class="dialog-error" role="alert"></p></dialog>
+<dialog id="bookUX" aria-label="Personagem"></dialog><dialog id="quest-dialog" class="quest-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description"><h2 id="dialog-title"></h2><p id="dialog-description"></p><div id="dialog-buttons" class="dialog-buttons"></div><p id="dialog-error" class="dialog-error" role="alert"></p></dialog>
 <script>/* three.js r128, MIT */
 /**
  * @license
@@ -813,7 +1147,32 @@ body[data-view=game] #app .compact91:is(:focus-within,:hover) #log{max-height:40
 <script>/* ===== Dados ===== */
 const PW={forca:["Super Força","+3 em testes de Atletismo."],resist:["Super Resistência","+2 na Defesa."],imort:["Imortalidade","Levanta com 1 PV (1 vez por combate), exceto contra chefes."],invis:["Invisibilidade","Mover em Silêncio fica fácil."],voar:["Voar","Evitar armadilhas com Atletismo fica fácil."],noturna:["Visão Noturna","Aguenta 3 ações no escuro e Percepção fica fácil nas armadilhas."],sentido:["Sentido de Perigo","Sempre ataca primeiro e evita armadilhas."],regen:["Regeneração","1 PE: +1 PV."],cura:["Cura","2 PE: +1 PV."],campo:["Campo de Força","1 PE: usa o turno e bloqueia o próximo ataque inimigo."]};
 const MC={area:["em Área",3],par:["Paralisante",2],pod:["Poderoso",3]};
-const PRC=[0,4,6,12,20],COST=[1,3,2,2,2,9],COL=["#9bb85a","#8a8a8a","#3f7a3f","#5b6b3a","#d1b26a","#4a7ab8"],LOC={C:"🏘",F:"🏰",D:"🕳",O:"✨"};
+// Configuração de publicação. O editor externo deve substituir somente o JSON c4-config-v1.
+const rules103=(()=>{
+ const base={"versao":1,"combate":{"punhos":1.9,"especial":8,"extraChefe":0.4,"desgasteEvento":10,"desgasteVisual":1},"itens":{"medieval.A1":{"nome":"Faca","preco":4,"bonus":1,"raridade":2,"alcance":2.1,"desgaste":2},"medieval.A2":{"nome":"Espada","preco":6,"bonus":2,"raridade":2,"alcance":2.7,"desgaste":2},"medieval.A3":{"nome":"Montante","preco":12,"bonus":3,"raridade":3,"alcance":3.4,"desgaste":2},"medieval.A4":{"nome":"Espada Mágica","preco":20,"bonus":4,"raridade":3,"alcance":2.7,"desgaste":2},"medieval.D1":{"nome":"Couro","preco":4,"bonus":1,"raridade":2,"desgasteBase":2,"desgasteMax":8},"medieval.D2":{"nome":"Cota de Malha","preco":6,"bonus":2,"raridade":2,"desgasteBase":2,"desgasteMax":8},"medieval.D3":{"nome":"Armadura Completa","preco":12,"bonus":3,"raridade":3,"desgasteBase":2,"desgasteMax":8},"medieval.D4":{"nome":"Armadura Mágica","preco":20,"bonus":4,"raridade":3,"desgasteBase":2,"desgasteMax":8},"sobrenatural.A1":{"nome":"Bastão de Ferro","preco":4,"bonus":1,"raridade":2,"alcance":2.7,"desgaste":2},"sobrenatural.A2":{"nome":"Espingarda de Sal","preco":6,"bonus":2,"raridade":2,"alcance":5,"desgaste":2},"sobrenatural.A3":{"nome":"Escopeta Abençoada","preco":12,"bonus":3,"raridade":3,"alcance":5.5,"desgaste":2},"sobrenatural.A4":{"nome":"Faca Mágica","preco":20,"bonus":4,"raridade":3,"alcance":2.1,"desgaste":2},"sobrenatural.D1":{"nome":"Sobretudo Reforçado","preco":4,"bonus":1,"raridade":2,"desgasteBase":2,"desgasteMax":8},"sobrenatural.D2":{"nome":"Colete de Kevlar","preco":6,"bonus":2,"raridade":2,"desgasteBase":2,"desgasteMax":8},"sobrenatural.D3":{"nome":"Armadura Exorcista","preco":12,"bonus":3,"raridade":3,"desgasteBase":2,"desgasteMax":8},"sobrenatural.D4":{"nome":"Armadura Abençoada","preco":20,"bonus":4,"raridade":3,"desgasteBase":2,"desgasteMax":8},"estelar.A1":{"nome":"Pistola Laser","preco":4,"bonus":1,"raridade":2,"alcance":7,"desgaste":2},"estelar.A2":{"nome":"Rifle de Plasma","preco":6,"bonus":2,"raridade":2,"alcance":10,"desgaste":2},"estelar.A3":{"nome":"Metralhadora Pesada","preco":12,"bonus":3,"raridade":3,"alcance":7.5,"desgaste":2},"estelar.A4":{"nome":"Canhão de Íons","preco":20,"bonus":4,"raridade":3,"alcance":9,"desgaste":2},"estelar.D1":{"nome":"Traje Reforçado","preco":4,"bonus":1,"raridade":2,"desgasteBase":2,"desgasteMax":8},"estelar.D2":{"nome":"Colete Balístico","preco":6,"bonus":2,"raridade":2,"desgasteBase":2,"desgasteMax":8},"estelar.D3":{"nome":"Armadura de Combate","preco":12,"bonus":3,"raridade":3,"desgasteBase":2,"desgasteMax":8},"estelar.D4":{"nome":"Escudo de Energia","preco":20,"bonus":4,"raridade":3,"desgasteBase":2,"desgasteMax":8}},"visuais":{"kit0":{"nomes":"Elmo de sentinela / Chapéu de caçador / Capacete orbital","preco":4,"carga":1,"raridade":2},"kit1":{"nomes":"Máscara de couro / Respirador de campo / Filtro de atmosfera","preco":3,"carga":0.5,"raridade":2},"kit2":{"nomes":"Óculos de alquimista / Óculos de investigação / Implante óptico","preco":3,"carga":0.5,"raridade":2},"kit3":{"nomes":"Braçadeiras de bronze / Luvas de perícia / Manoplas de plasma","preco":3,"carga":0.5,"raridade":2},"kit4":{"nomes":"Grevas de cavaleiro / Calça de contenção / Perneiras blindadas","preco":4,"carga":1,"raridade":2},"kit5":{"nomes":"Botas de vigia / Coturnos de trilha / Botas magnéticas","preco":3,"carga":0.5,"raridade":2},"kit6":{"nomes":"Mochila de viagem / Mochila de investigação / Mochila propulsora","preco":4,"carga":1,"raridade":2},"kit7":{"nomes":"Capa escarlate / Rádio de patrulha / Reator dorsal","preco":3,"carga":0.5,"raridade":2},"kit8":{"nomes":"Escudo do reino / Detector espectral / Escudo de fótons","preco":5,"carga":1,"raridade":3},"kit9":{"nomes":"Selo de âmbar / Talismã de proteção / Módulo de navegação","preco":2,"carga":0.5,"raridade":2}}};
+ const limits={preco:[2,999],bonus:[1,50],raridade:[1,3],alcance:[.1,50],punhos:[.1,50],especial:[.1,50],extraChefe:[0,10],carga:[.1,20]};
+ function validate(a,b){
+  if(!b||typeof b!=="object"||Array.isArray(b)||Object.keys(a).length!==Object.keys(b).length)return false;
+  for(const [k,v] of Object.entries(a)){
+   const z=b[k];
+   if(typeof v==="object"){if(!validate(v,z))return false}
+   else if(typeof v==="string"||k==="versao"){if(z!==v)return false}
+   else{
+    const [lo,hi]=limits[k]||[0,100];
+    if(!Number.isFinite(z)||z<lo||z>hi||!Number.isInteger(z*(["alcance","punhos","especial","extraChefe","carga"].includes(k)?10:1)))return false
+   }
+  }
+  return true
+ }
+ const raw=document.querySelector("#c4-config-v1")?.textContent;
+ if(raw)try{const cfg=JSON.parse(raw);if(validate(base,cfg))return cfg}catch{}
+ if(raw)console.warn("Configuração inválida. Usando os valores originais da V10.2.");
+ return base
+})();
+const key103=(code,c=townKind())=>rules103.itens[["medieval","sobrenatural","estelar"][c]+"."+code];
+const gear103=(k,n)=>key103((k==="wp"?"A":"D")+n);
+const combat103=rules103.combate;
+const COST=[1,3,2,2,2,9],COL=["#9bb85a","#8a8a8a","#3f7a3f","#5b6b3a","#d1b26a","#4a7ab8"],LOC={C:"🏘",F:"🏰",D:"🕳",O:"✨"};
 const M=[[5,1,2,0,0,0],[4,1,1,2,2,0],[5,3,1,2,2,0],[5,5,2,3,3,3],[4,4,4,1,1,1],[5,5,5,5,3,0]];
 const DIR=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]],DN=["Leste","Nordeste","Noroeste","Oeste","Sudoeste","Sudeste"];
 const TP=(a,b,c,d)=>[[a,"d6"],[b,"d5"],[c,"l1"],[d,"d1"],["Um click, mas nada acontece.","0"],["Silêncio. Nada acontece.","0"]];
@@ -879,7 +1238,7 @@ function layout91(){
   if(log){log.classList.add("compact91");log.tabIndex=0;log.title="Histórico da jornada"}
   return
  }
- const panel=column.firstElementChild,hud=root.querySelector(".hud");
+ const panel=column.firstElementChild;
  const node=(tag,cls,to)=>{const n=document.createElement(tag);n.className=cls;to?.append(n);return n};
  const action=(to,name,fn)=>{const b=node("button","alt",to);b.type="button";b.textContent=name;b.onclick=fn;return b};
  panel.classList.add("viewport91");
@@ -894,7 +1253,7 @@ function layout91(){
  pane.hidden=true;pane.setAttribute("aria-label","Detalhes da jornada");
  let lastButton=null;
  function close(){
-  pane.hidden=true;hud?.classList.remove("visible91");panel.classList.remove("raised91");
+  pane.hidden=true;panel.classList.remove("raised91");
   if(lastButton)lastButton.setAttribute("aria-expanded","false");lastButton=null
  }
  closePane91=close;
@@ -909,10 +1268,6 @@ function layout91(){
    inside.scrollTop=0;panel.classList.add("raised91")
   });b.setAttribute("aria-expanded","false");return b
  }
- const stat=action(tools,"Ficha",()=>{
-  const open=!hud.classList.contains("visible91");close();
-  if(open){hud.classList.add("visible91");lastButton=stat;stat.setAttribute("aria-expanded","true")}
- });stat.classList.add("toggle91");
  function buttons(n){if(n)rail.append(...n.children)}
  let auto=null;
  if(mode==="map"){
@@ -993,32 +1348,30 @@ function layout91(){
  function orderNode(){return panel.querySelector(".targets91")}
  if(auto)auto.click();
  panel.addEventListener("pointerdown",e=>{
-  if(arena.contains(e.target)&&(!pane.hidden||hud?.classList.contains("visible91"))){
+  if(arena.contains(e.target)&&(!pane.hidden)){
    close();
    if(mode!=="map"){e.preventDefault();e.stopPropagation()}
   }
  },true);
 }
 addEventListener("keydown",e=>{
- if(e.code==="Escape"&&closePane91&&(!$(".pane91")?.hidden||$(".hud.visible91"))&&!$("#quest-dialog").open){
+ if(e.code==="Escape"&&closePane91&&(!$(".pane91")?.hidden)&&!pausedUX()){
   closePane91();e.stopImmediatePropagation();e.preventDefault()
  }
 },true);
 
 const show=f=>{
- const oldHud=$( ".hud"),scroll=oldHud?.scrollTop||0;
  stopAvatarPreview();H=[];const x=f();
  $("#app").innerHTML=renderGameLayout(x);
  document.querySelectorAll("#app [data-i]").forEach(b=>b.onclick=()=>H[b.dataset.i]());
- document.querySelectorAll("[data-hud-section]").forEach(el=>el.addEventListener("toggle",()=>{if(el.isConnected)hudToggles[el.dataset.hudSection]=el.open}));
- if($(".hud"))$(".hud").scrollTop=scroll;updateGameHeader();D3();layout91();syncTravel8()
+updateGameHeader();D3();layout91();syncTravel8()
 };
 const has=k=>C.pw.some(p=>p.k==k),sk=n=>C.sk[n]||0,tb=n=>sk(n)+(n=="Atletismo"&&has("forca")?3:0);
 const gearDur=key=>{if(!C||!C[key])return 0;const prop=key==="wp"?"wpDur":"arDur";if(!Number.isFinite(C[prop]))C[prop]=100;C[prop]=Math.max(0,Math.min(100,C[prop]));return C[prop]};
 const gearState=key=>!C?.[key]?"Não equipado":gearDur(key)<=0?"Quebrado":gearDur(key)<=25?`Crítico · ${gearDur(key)}%`:gearDur(key)<=60?`Desgastado · ${gearDur(key)}%`:`Íntegro · ${gearDur(key)}%`;
 const wearGear=(key,amount)=>{if(!C?.[key])return false;const before=gearDur(key);C[key==="wp"?"wpDur":"arDur"]=Math.max(0,before-amount);if(C.slots?.[key])C.slots[key].dur=gearDur(key);return before>0&&gearDur(key)===0};
 const activeWeapon=()=>C.wp&&gearDur("wp")>0?C.wp:0;
-const bonus45=k=>{if(!C[k])return 0;const d=gearDur(k);return d===0?0:Math.round(C[k]*(d<=25?.4:d<=60?.7:1))};
+const bonus45=k=>{if(!C[k])return 0;const d=gearDur(k);return d===0?0:Math.round(gear103(k,C[k]).bonus*(d<=25?.4:d<=60?.7:1))};
 const dv=(ar=1)=>4+sk("Combate")+(ar?bonus45("ar"):0)+(has("resist")?2:0),at0=()=>sk("Combate")+bonus45("wp");
 const spc=p=>1+p.m.reduce((s,x)=>s+MC[x][1],0),spa=p=>p.m.includes("pod")?4:3;
 const hk=(q,r)=>q+","+r,cur=()=>W.hex[hk(...W.pos)],dname=()=>dungeonTitle(...T.ds.map(a=>pick(a)));
@@ -1060,47 +1413,16 @@ const QUEST_PRESENTATION=[
 const SCREEN_LABELS={creation:"Criação de personagem",wardrobe:"Vestuário",prep:"Progressão e loja",map:"Exploração",town:"Cidade",talk:"Conversa",dungeon:"Masmorra",trap:"Armadilha",fight:"Combate",dead:"Fim da jornada",finish:"Missão concluída"};
 const qicon=name=>`<svg class="qicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${QUEST_ICONS[name]||QUEST_ICONS.spark}</svg>`;
 const hudPercent=(value,max)=>max>0?Math.max(0,Math.min(100,100*value/max)):0;
-const hudToggles={};
+
 function hudPresentation(){return QUEST_PRESENTATION[Math.max(0,TH.indexOf(T))]}
-function hudMeter(label,icon,value,max,kind,abbr){
- return `<div class="hud-meter ${kind}"><div class="hud-meter-head"><span>${qicon(icon)}${label} · ${abbr}</span><b>${value}<small> / ${max}</small></b></div><div class="hud-track" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${Math.min(max,Math.max(0,value))}" style="--fill:${hudPercent(value,max)}%"><i></i></div></div>`
-}
-function hudResource(icon,label,value,max=null){
- const threshold=max===20?3:2,low=max!==null&&value<=threshold;
- return `<div class="hud-resource${low?" low":""}" title="${esc(label)}: ${value}${max===null?"":"/"+max}">${qicon(icon)}<strong>${value}${max===null?"":`<small>/${max}</small>`}</strong><span>${esc(label)}</span>${max===null?"":`<div class="resource-progress" aria-hidden="true" style="--fill:${hudPercent(value,max)}%"><i></i></div>`}</div>`
-}
 function hudMetric(icon,label,value){return `<div class="hud-metric">${qicon(icon)}<strong>${value}</strong><span>${label}</span></div>`}
 function hudItem(icon,name,caption,value="",empty=false){
  return `<div class="hud-item${empty?" empty":""}"><span class="item-icon">${qicon(icon)}</span><span><b>${esc(name)}</b><small>${esc(caption)}</small></span>${value?`<em>${esc(value)}</em>`:""}</div>`
 }
-function hudDetails(id,label,icon,contents){
- const mobile=typeof matchMedia==="function"&&matchMedia("(max-width:849px)").matches;
- const key=(mobile?"mobile:":"desktop:")+id,open=hudToggles[key]??!mobile;
- return `<details class="hud-details" data-hud-section="${key}"${open?" open":""}><summary>${qicon(icon)}${label}</summary><div class="hud-detail-body">${contents}</div></details>`
-}
-function renderCharacterHUD(){
- migrate45();
- const p=hudPresentation(),skills=Object.keys(C.sk).filter(k=>tb(k)>0).sort((a,b)=>tb(b)-tb(a)||a.localeCompare(b));
- const weapon=C.wp?(C.slots.wp?.name||T.wp[C.wp-1]):"Sem arma",armor=C.ar?(C.slots.ar?.name||T.ar[C.ar-1]):"Sem proteção";
- const insideDungeon=["dungeon","trap","finish"].includes(gameScreen.type)||(gameScreen.type==="fight"&&F?.origin==="dungeon");
- const gear=hudItem(p.weapon,weapon,"Arma equipada",C.wp?`+${bonus45("wp")}`:"",!C.wp)+hudItem("shield",armor,"Proteção equipada",C.ar?`+${bonus45("ar")}`:"",!C.ar)+ (C.wp?`<div class="gear-condition"><small>Integridade da arma: <b>${gearState("wp")}</b></small></div>`:"")+ (C.ar?`<div class="gear-condition"><small>Integridade da proteção: <b>${gearState("ar")}</b></small></div>`:"")+
- (C.x?hudItem("key","Chave-mestra","Item especial","1"):"")+(insideDungeon&&D?.key?hudItem("key","Chave da masmorra","Item especial","1"):"");
- const statList=skills.length?skills.map(skill=>{const n=tb(skill);return `<div class="hud-skill"><span>${esc(skill)}</span><span class="hud-skill-rating"><span class="hud-skill-dots" aria-hidden="true">${Array.from({length:4},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</span><b>+${n}</b></span></div>`}).join(""):`<p class="small">Nenhuma perícia atribuída.</p>`;
- const powers=C.pw.map(x=>x.k==="ataque"?`${x.n} · ${spc(x)} PE`:PW[x.k]?.[0]||x.k);
- return `<aside class="hud" aria-label="Informações do personagem"><section class="hud-card"><div class="hud-portrait-band"><div class="hud-avatar">${avatar(C.look||defaultLook(),C.sp,{plain:true})}</div><div class="hud-name"><span class="hud-crest">${qicon(p.crest)}${esc(C.sp)}</span><strong>${C.name}</strong><p>${genderLabel(C.look)}</p><p>${C.cc}</p></div></div>
- <div class="hud-core">${hudMeter("Vida","heart",C.pv,C.mpv,"vital","PV")}${hudMeter("Energia","bolt",C.pe,C.mpe,"energy","PE")}</div>
- <div class="hud-combat-stats">${hudMetric(p.weapon,"Ataque",`+${at0()}`)}${hudMetric("shield","Defesa",dv())}${hudMetric("progression","PP",C.pp)}</div>
- <div class="hud-resources">${hudResource("coin","Moedas",C.m)}${hudResource(p.light,T.luz,C.luz,10)}${hudResource(p.supply,T.prov,C.prov,capacity())}</div>
- ${hudDetails("equipment",p.items,"pack",`<div class="hud-equipment">${gear}</div>`)}
- ${hudDetails("inventory",campaignItemTerms[Math.max(0,TH.indexOf(T))].bag,"pack",renderInventory())}
- ${hudDetails("skills",p.skills,"book",`<div class="hud-skills">${statList}</div><div class="hud-powers"><h3>Poderes</h3>${powers.length?powers.map(power=>`<div class="hud-power">${qicon("spark")}<span>${esc(power)}</span></div>`).join(""):`<span class="small">Nenhum poder adquirido.</span>`}</div>`)}
- ${gameScreen.type==="map"?`<div class="hud-actions">${B(qicon("shirt")+"Vestuário",wardrobe,"alt")}</div>`:""}
- <div class="hud-objective"><span>Objetivo da campanha<br><b>${W.won}/3 masmorras concluídas</b></span><span class="hud-objective-dots" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i<W.won?"on":""}"></i>`).join("")}</span></div></section></aside>`
-}
 function renderGameLayout(content){
  const type=gameScreen?.type||"map",useHud=!!C&&!["creation","wardrobe"].includes(type);
- const journal=hudPresentation().log;
- return `<div class="game-layout screen-${type}${useHud?"":" no-hud"}">${useHud?renderCharacterHUD():""}<section class="play-column">${content}${type==="creation"||type==="wardrobe"?"":`<section class="panel quest-log"><div class="quest-log-header">${qicon("book")}${journal}</div><div id="log" aria-live="polite" aria-label="${journal}">${LG.length?LG.slice(0,40).map(([t,c])=>`<p class="${c}">${t}</p>`).join(""):`<p class="quest-log-empty">As ações da sua jornada aparecerão aqui.</p>`}</div></section>`}</section></div>`
+ if(useHud)migrate45();const journal=hudPresentation().log;
+ return `<div class="game-layout screen-${type}${useHud?"":" no-hud"}"><section class="play-column">${content}${type==="creation"||type==="wardrobe"?"":`<section class="panel quest-log"><div class="quest-log-header">${qicon("book")}${journal}</div><div id="log" aria-live="polite" aria-label="${journal}">${LG.length?LG.slice(0,40).map(([t,c])=>`<p class="${c}">${t}</p>`).join(""):`<p class="quest-log-empty">As ações da sua jornada aparecerão aqui.</p>`}</div></section>`}</section></div>`
 }
 function foeCard(f,actions){
  const p=hudPresentation();
@@ -1113,11 +1435,72 @@ const campaignItemTerms=[
  {bag:"Mochila de caça",common:"Consumíveis",uncommon:"Ferramentas",rare:"Relíquias",gear:"Equipamento de caça"},
  {bag:"Compartimento de carga",common:"Suprimentos",uncommon:"Módulos",rare:"Tecnologia rara",gear:"Equipamento de missão"}
 ];
+// Equipamentos modulares. A aparência original nunca contém objetos de inventário.
+const labels10={helm:"Cabeça",face:"Rosto",ar:"Tronco",arms:"Braços e mãos",legs:"Pernas",feet:"Pés",back:"Costas",wp:"Mão principal",off:"Mão secundária",charm:"Acessório"};
+const stock10=[
+ ["helm",4,1,"Elmo de sentinela","Chapéu de caçador","Capacete orbital"],
+ ["face",3,.5,"Máscara de couro","Respirador de campo","Filtro de atmosfera"],
+ ["face",3,.5,"Óculos de alquimista","Óculos de investigação","Implante óptico"],
+ ["arms",3,.5,"Braçadeiras de bronze","Luvas de perícia","Manoplas de plasma"],
+ ["legs",4,1,"Grevas de cavaleiro","Calça de contenção","Perneiras blindadas"],
+ ["feet",3,.5,"Botas de vigia","Coturnos de trilha","Botas magnéticas"],
+ ["back",4,1,"Mochila de viagem","Mochila de investigação","Mochila propulsora"],
+ ["back",3,.5,"Capa escarlate","Rádio de patrulha","Reator dorsal"],
+ ["off",5,1,"Escudo do reino","Detector espectral","Escudo de fótons"],
+ ["charm",2,.5,"Selo de âmbar","Talismã de proteção","Módulo de navegação"]
+].map(([slot,p,w,...names],i)=>{const row=rules103.visuais["kit"+i];return [slot,row.preco,row.carga,...names]});
+const modular10=i=>i&&Number.isInteger(i.mod10)&&stock10[i.mod10]?.[0]===i.slot10&&!!i.slot10;
+const worn10=()=>Object.values(C.slots||{}).filter(modular10);
+const price10=i=>stock10[i.mod10][1];
+function buy10(n){
+ const [slot,cost,weight,...names]=stock10[n];
+ if(!fits(weight)||C.m<cost||C.slots[slot]?.mod10===n)return;
+ const item={slot10:slot,mod10:n,effect:"kit"+n,name:names[campaignIndex],weight,qty:1,dur:100,category:labels10[slot],id:uid45(),rarity:rules103.visuais["kit"+n].raridade};
+ equip10(item);C.m-=cost;return item.name+" equipado."
+}
+function equip10(item){
+ const k=item.slot10;if(C.slots[k])C.items.push(C.slots[k]);C.slots[k]=item
+}
+function rack10(go,action){
+ return `<details class="shop10"><summary>Equipamentos visuais · ${stock10.length} peças</summary><p class="small">A compra equipa a peça e guarda a anterior. As peças usam carga e perdem ${combat103.desgasteVisual}% por rodada em que você sofre dano. Sem bônus de combate. Repare na cidade ao chegar a 0%.</p>${stock10.map(([slot,cost,w,...names],n)=>{
+ const own=C.slots[slot]?.mod10===n,info=labels10[slot]+" · "+w+" carga",label=own?"Equipado":!fits(w)?"Sem espaço":cost+" moedas",off=own||!fits(w)||C.m<cost;
+ return action?action(names[campaignIndex],info,label,()=>buy10(n),off):`<div class="pr"><span>${names[campaignIndex]} <small>· ${info}</small></span>${B(label,go(()=>buy10(n)),"alt",off)}</div>`
+ }).join("")}</details>`
+}
+function outfit10(){
+ const a={...defaultLook(),...C.look},kit={ar:gearDur("ar")?C.ar:0,wp:activeWeapon()};
+ for(const item of worn10())if(item.dur>0)kit[item.slot10]=item.mod10+1;
+ if(kit.helm)a.hair=-1;
+ if(kit.face===2)a.beard=0;
+ if((kit.face&&a.accessory===5)||(kit.back&&[2,3].includes(a.accessory))||(kit.ar&&[1,4].includes(a.accessory)))a.accessory=0;
+ if(kit.back===7&&campaignIndex!==2)a.accessory=3;
+ if(kit.back===8&&campaignIndex===0)a.accessory=2;
+ if(kit.ar)a.top=campaignIndex===1?[0,1,2,2,2][kit.ar]:2;
+ if(kit.legs)a.leg=2;
+ if(kit.feet)a.foot=2;
+ a.kit10=kit;return a
+}
+const sig10=()=>JSON.stringify(outfit10());
+function wear10(){
+ for(const i of worn10())if(i.dur>0&&!(i.dur=Math.max(0,i.dur-combat103.desgasteVisual)))lg(i.name+" precisa de reparo.","no")
+}
+function slots10(){
+ return `<section class="slots10"><h3>Peças equipadas</h3><div>${Object.entries(labels10).map(([k,label])=>{
+ const item=C.slots[k];return `<div class="${item?item.dur?"on":"broken":""}"><small>${label}</small><b>${item?esc(item.name)+" · "+item.dur+"%":"Livre"}</b></div>`
+ }).join("")}</div></section>`
+}
+let yaw10=28,base10=false;
+function spin10(step){
+ if(step===0)base10=!base10;else yaw10=(yaw10+step+360)%360;
+ $("#figure10").innerHTML=avatar(base10?C.look:outfit10(),C.sp,{plain:true,angle:yaw10});
+ $("#toggle10").textContent=base10?"Ver equipado":"Ver roupa-base"
+}
+
 const uid45=()=>Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
 const gearKey=i=>/^A[1-4]$/.test(i.effect)?"wp":/^D[1-4]$/.test(i.effect)?"ar":"";
-const makeGear=(k,n,dur=100)=>({id:uid45(),name:T[k][n-1],effect:(k==="wp"?"A":"D")+n,weight:3,qty:1,dur,category:campaignItemTerms[TH.indexOf(T)].gear,rarity:n>=3?3:2});
+const makeGear=(k,n,dur=100)=>({id:uid45(),name:T[k][n-1],effect:(k==="wp"?"A":"D")+n,weight:3,qty:1,dur,category:campaignItemTerms[TH.indexOf(T)].gear,rarity:gear103(k,n).raridade});
 const maxLoad=()=>20+(C.vehicleMods?.cargo?5:0);
-function carryWeight(){return Math.round(10*((C.items||[]).reduce((n,x)=>n+(x.weight||1)*(x.qty||1),0)+(C.wp?3:0)+(C.ar?3:0)) +Math.max(0,C.luz||0)*2+Math.max(0,C.prov||0))/10}
+function carryWeight(){return Math.round(10*((C.items||[]).reduce((n,x)=>n+(x.weight||1)*(x.qty||1),0)+(C.wp?3:0)+(C.ar?3:0)+worn10().reduce((n,i)=>n+i.weight,0)) +Math.max(0,C.luz||0)*2+Math.max(0,C.prov||0))/10}
 const fits=w=>Math.round((carryWeight()+w)*10)<=maxLoad()*10;
 const roomContext=()=>D?.cur&&D.hex===cur()&&(["dungeon","trap"].includes(gameScreen?.type)||(gameScreen?.type==="fight"&&F?.origin==="dungeon"))?D.cur:null;
 const ground45=()=>roomContext()||cur();
@@ -1142,7 +1525,7 @@ function migrate45(){
  }
 }
 function add45(list,item){
- const same=!gearKey(item)&&list.find(a=>a.name===item.name&&a.effect===item.effect&&a.weight===item.weight&&a.rarity===item.rarity);
+ const same=!gearKey(item)&&!modular10(item)&&list.find(a=>a.name===item.name&&a.effect===item.effect&&a.weight===item.weight&&a.rarity===item.rarity);
  if(same)same.qty=(same.qty||1)+(item.qty||1);else list.push(item)
 }
 function put45(item){
@@ -1181,6 +1564,7 @@ function collectPendingItem(index){
 function useInventoryItem(index){
  if(!canPack())return;
  const i=C.items[index];if(!i)return;const k=gearKey(i);
+ if(modular10(i)){if(!i.dur)return;C.items.splice(index,1);equip10(i);lg(esc(i.name)+" equipado.","ok");return redraw45(true)}
  if(k){C.items.splice(index,1);takeOff(k);setGear(k,i);lg(esc(i.name)+" equipado.","ok");return redraw45(true)}
  const before=JSON.stringify([C.pv,C.pe,C.m,C.pp,C.luz,C.prov,C.x,D?.key]);
  const result=fx(i.effect||"0",i.weight||1);
@@ -1197,9 +1581,10 @@ function sort45(){
 }
 function renderInventory(){
  migrate45();const ok=canPack(),free=+(maxLoad()-carryWeight()).toFixed(1);
- const row=(i,actions,info="")=>`<div class="inventory-entry"><div><b>${esc(i.name)}${i.qty>1?" ×"+i.qty:""}</b><small>${info||esc(i.category||"Item")} · ${i.weight} carga${i.qty>1?"/un.":""}${gearKey(i)?" · "+i.dur+"%":" · "+itemRarityLabel(i.rarity)}</small></div><div class="inventory-actions">${actions}</div></div>`;
+ const row=(i,actions,info="")=>`<div class="inventory-entry" data-quality="${i.rarity}"><div class="itemUX">${qicon(gearKey(i)==="wp"?hudPresentation().weapon:gearKey(i)==="ar"?"shield":i.effect==="V"?"heart":"spark")}<b>${esc(i.name)}${i.qty>1?" ×"+i.qty:""}</b><small>${info||esc(i.category||"Item")} · ${i.weight} carga${i.qty>1?"/un.":""}${gearKey(i)||modular10(i)?" · "+i.dur+"% · "+itemRarityLabel(i.rarity):" · "+itemRarityLabel(i.rarity)}</small></div><div class="inventory-actions">${actions}</div></div>`;
  let equipped=["wp","ar"].filter(k=>C[k]).map(k=>row({...C.slots[k],dur:gearDur(k)},B("Desequipar",()=>{if(canPack()&&C[k]){takeOff(k);redraw45(true)}},"alt",!ok),"Em uso")).join("");
- let entries=C.items.map((i,j)=>row(i,B(gearKey(i)?"Equipar":"Usar",()=>useInventoryItem(j),"alt",!ok)+(!F?B("Soltar",()=>discardInventoryItem(j),"alt",!ok):""))).join("");
+ equipped+=worn10().map(i=>row(i,B("Desequipar",()=>{if(canPack()&&C.slots[i.slot10]===i){delete C.slots[i.slot10];C.items.push(i);redraw45(true)}},"alt",!ok),"Em uso · "+labels10[i.slot10]+(!i.dur?" · Quebrado":""))).join("");
+ let entries=C.items.map((i,j)=>row(i,B(modular10(i)&&!i.dur?"Reparo necessário":gearKey(i)||modular10(i)?"Equipar":"Usar",()=>useInventoryItem(j),"alt",!ok||modular10(i)&&!i.dur)+(!F?B("Soltar",()=>discardInventoryItem(j),"alt",!ok):""))).join("");
  const dropped=ok&&!F?(ground45().drops||[]):[];
  return `<div class="pack45"><div class="inventory-summary"><strong>${carryWeight()} / ${maxLoad()}</strong><span>${free>=0?free+" livres":-free+" acima do limite"}</span></div><progress max="${maxLoad()}" value="${carryWeight()}"></progress><small>${T.luz} · 0,2/un. &nbsp; ${T.prov} · 0,1/un.</small>
  ${C.parts?`<small>Peças de reparo · ${C.parts}</small>`:""}${C.clues?.length?`<details><summary>Pistas · ${C.clues.length}</summary>${C.clues.map(a=>`<p>${esc(a.source)} · ${esc(a.text)}</p>`).join("")}</details>`:""}${equipped}${C.items.length>1?B(C.sort45?"Ordenar por nome":"Ordenar por raridade",sort45,"alt",!ok):""}${entries||'<small>Nenhum item guardado.</small>'}
@@ -1237,7 +1622,7 @@ const recoveryPresentation=[
 function createRecoveryCache(){
  if(!C||!W)return null;
  W.recoveryCaches??=[];
- migrate45();const items=C.items.map(i=>({...i}));
+ migrate45();const items=[...C.items,...worn10()].map(i=>({...i}));
  const equipment={clues:C.clues||[],parts:C.parts||0,wpItem:C.wp?{...C.slots.wp,dur:gearDur("wp")}:null,arItem:C.ar?{...C.slots.ar,dur:gearDur("ar")}:null,wp:C.wp||0,ar:C.ar||0,wpDur:C.wp?gearDur("wp"):0,arDur:C.ar?gearDur("ar"):0,x:C.x||0,coins:C.m||0};
  if(!(items.length||equipment.clues.length||equipment.parts||equipment.wp||equipment.ar||equipment.x||equipment.coins))return null;
  const [q,r]=W.pos||[0,0],hex=cur(),presentation=recoveryPresentation[Math.max(0,TH.indexOf(T))];
@@ -1323,6 +1708,7 @@ for(let k=0;k<3;k++)designs85[k].forEach((item,i)=>{
 });
 function actor85(look,species,kind,three=false,riding=false){
  const cfg={...defaultLook(),...look},race=raceLook(species),job=cfg.job||"",theme=THEMES[kind],T=THREE;
+ const kit=cfg.kit10||{};
  const info=styles85[({tavern:2,forge:3,police:6,bar:7,hangar:10,medbay:11})[job]];
  const f=cfg.gender===1,dwarf=race==="dwarf",bot=race==="robot",plate=kind!==1&&cfg.top===2&&!job,ap=["tavern","forge","garage"].includes(job);
  const traits=(info?info[7].split(" "):[]).filter(v=>!["locks","bun","beard","stubble","dwarf","f"].includes(v));
@@ -1341,7 +1727,7 @@ function actor85(look,species,kind,three=false,riding=false){
  if(job==="guild"||job==="parish")traits.push("book");
  if(cfg.accessory===2&&!riding)traits.push("cape");
  const has=x=>traits.includes(x),num=x=>parseInt(x.replace("#",""),16);
- const skin=num(info?.[2]||theme.skin[cfg.skin]||theme.skin[2]),hair=num(info?.[3]||HAIRC[cfg.hairColor]||HAIRC[0]),base=num(info?.[4]||theme.colors[cfg.clothes]||theme.colors[0]);
+ const skin=num(info?.[2]||theme.skin[cfg.skin]||theme.skin[2]),hair=num(info?.[3]||HAIRC[cfg.hairColor]||HAIRC[0]),base=kit.ar?[[0,0x815337,0x596779,0xabbcc8,0x48378b],[0,0x634239,0x293545,0x382d36,0xecd6b1],[0,0x667780,0x324962,0x223249,0x256687]][kind][kit.ar]:num(info?.[4]||theme.colors[cfg.clothes]||theme.colors[0]);
  const selected=styles85.slice(kind*4,kind*4+2).find(x=>parseInt(x[4],16)===base);
  const edge=num(info?.[5]||selected?.[5]||["e7b863","d5bf9a","83acbe"][kind]),accent=num(info?.[6]||selected?.[6]||["d44044","d3a26b","52e7ed"][kind]);
  const black=0x191929,bone=0xf2dfb9,iron=0x93a5b4,gold=0xe5ad53,leather=0x56372d,white=0xf9ebd3;
@@ -1436,7 +1822,7 @@ function actor85(look,species,kind,three=false,riding=false){
   if(armored){loft(k,lower,[[-L*.24,.124,.141],[-.068,.13,.152],[-.021,.132,.141]]);orb(k,iron,0,0,.131,.19,.192,.102)}
   if(!male&&!bare&&cfg.leg===1&&kind!==0)box(l,leather,s*.111,-.193,.007,.087,.151,.186);
   if(!bare&&cfg.leg===3&&kind===2)box(l,accent,0,-.226,.132,.042,.203,.02);
-  const aw=dwarf?.136:f?.091:.117,gloves=plate||has("tech")||ap||has("coat");
+  const aw=dwarf?.136:f?.091:.117,gloves=kit.arms||plate||has("tech")||ap||has("coat");
   if(amazonLeg){
    const length=L*(amazonLeg===1?.144:amazonLeg===2?.353:.192);
    loft(l,dye??leather,[[-length,wide*.988,.149],[-Math.min(.09,length*.5),wide*1.045,.16],[.051,wide*1.021,.15]]);
@@ -1790,7 +2176,7 @@ function actor85(look,species,kind,three=false,riding=false){
   orb(head,skin,0,-.062,.219,.069,.078,.077);
   box(head,f?0x923d4c:0x653631,0,-.128,.211,.078,.014,.017);
  }
- if(![2,11].includes(cfg.hair)&&(!bot||cfg.hair!==0)){
+ if(!kit.helm&&![2,11].includes(cfg.hair)&&(!bot||cfg.hair!==0)){
   loft(head,hair,[[.135,.267,.263],[.218,.267,.26],[.306,.16,.188,.014,-.037]]);
   for(const s of sides){box(head,hair,s*.201,.087,.095,.069,.203,.155);if(has("locks")){rod(head,hair,[s*.209,.144,.083],[s*.219,-.324,.053],.102);spike(head,hair,[s*.22,-.22,.056],[s*.197,-.446,.156],.126)}}
   if(cfg.hair<6)box(head,hair,-.064,.148,.216,.296,.081,.102,0,0,.239);
@@ -1950,6 +2336,81 @@ function actor85(look,species,kind,three=false,riding=false){
  }
 
  if(cfg.beard===4)spike(head,hair,[0,-.155,.153],[0,-.338,.184],.161);
+  // Peças anexadas às juntas do próprio esqueleto.
+ const metal10=[0x777e91,0x303a40,0x526687][kind],trim10=[gold,0xd99056,0x60f1ff][kind];
+ if(kit.helm){
+  const r=bot?.305:.278;
+  loft(head,kind===1?leather:metal10,[[.09,r,.273],[.205,r,.27],[.297,r*.73,.212],[.319,.139,.146]],10);
+  tube(head,trim10,0,.122,0,r*2.06,.036,.558);
+  if(kind===1){
+   tube(head,0x55392e,0,.093,0,.81,.032,.76);
+   loft(head,hair,[[-.162,.163,.086,-.139],[.025,.243,.141,-.121],[.105,.242,.14,-.12]]);
+  }
+  else{
+   loft(head,metal10,[[-.158,r*.83,.101,-.151],[-.015,r,.165,-.119],[.133,r,.174,-.113]]);
+   for(const s of sides)box(head,metal10,s*(r-.019),-.003,.084,.077,.25,.24);
+   if(kind===0){box(head,gold,0,.184,.243,.057,.174,.058);loft(head,0xbd343e,[[.275,.061,.135],[.399,.035,.102,-.073]])}
+   else {box(head,black,0,.137,.255,.335,.083,.05);box(head,trim10,0,.139,.285,.253,.023,.012)}
+  }
+ }
+ if(kit.face===2){
+  loft(head,kind?black:leather,[[-.207,.146,.104,.128],[-.116,.229,.135,.151],[-.05,.225,.146,.131],[-.028,.158,.112,.158]]);
+  for(const s of sides)tube(head,metal10,s*.119,-.121,.252,.112,.065,.112,1.57);
+  box(head,trim10,0,-.092,.29,.064,.018,.012)
+ }else if(kit.face){
+  const z=bot||has("cyber")?.304:.272;
+  for(const s of sides){
+   if(kind===2&&s<0)continue;
+   box(head,metal10,s*.105,.005,z,.192,.11,.047);box(head,kind===2?trim10:0x254664,s*.105,.005,z+.031,.155,.078,.023);
+   box(head,iron,s*.218,.008,.134,.023,.028,.27)
+  }
+  if(kind!==2)box(head,trim10,0,.012,z,.051,.023,.031)
+ }
+ if(kit.ar){
+  for(const s of sides){
+   const p=armList[s>0?1:0][0],r=dwarf?.17:f?.126:.148;
+   loft(p,base,[[-.09,r,.163],[.026,r*1.11,.174],[.111,r*.68,.123]],10);
+   loft(p,kit.ar===1?leather:trim10,[[-.099,r*1.03,.167],[-.075,r*1.053,.171]],10);
+   for(let j=1;j<kit.ar;j++)box(p,trim10,s*r*.64,.048-j*.031,.138,.062,.014,.032)
+  }
+ }
+ for(const [a,b,s] of armList){
+  if(kit.arms){
+   const r=dwarf?.153:f?.108:.135;
+   loft(b,metal10,[[-.268,r*.91,r*.97],[-.092,r,r*1.04]]);
+   for(const y of [-.245,-.117])loft(b,trim10,[[y,r*1.03,r*1.08],[y+.018,r*1.04,r*1.09]]);
+   box(b,black,0,-.297,.045,r*1.5,.142,.143)
+  }
+  if(riding)continue;
+  const grip=joint(b,0,-.31,.06);
+  if(s===1&&kit.off){
+   if(kind===1){box(grip,black,0,.032,.105,.139,.224,.091);box(grip,0x6affbc,0,.069,.156,.108,.067,.014);rod(grip,iron,[.046,.139,.111],[.046,.253,.111],.013)}
+   else{const face=joint(grip,.124,.08,.15);face.rotation.y=.58;
+    for(const [z,d,c] of [[0,.617,trim10],[.03,.546,kind===2?0x234f89:0x893745],[.063,.195,metal10]])tube(face,c,0,0,z,d,.049,d,1.571);
+    box(face,trim10,0,0,.095,.08,.08,.02,0,0,.785)}
+  }
+  if(s===-1&&kit.wp&&!three){
+   const n=kit.wp,gun=kind===2||kind===1&&[2,3].includes(n),len=gun?[0,.28,.53,.65,.74][n]:[0,kind?.62:.27,.5,.72,.48][n];
+   grip.rotation.y=-.82;grip.rotation.x=gun?.64:1.19;
+   box(grip,leather,0,0,0,.064,.25,.068);
+   if(!gun)box(grip,gold,0,.128,0,.055,.055,.225);
+   if(gun){box(grip,metal10,0,.11,len*.39,.107,.112,len);box(grip,black,0,.114,len*.9,.071,.074,.116);box(grip,trim10,0,.169,len*.39,.072,.019,len*.7);box(grip,black,0,.148,len*.3,.089,.1,.13)}
+   else{box(grip,gold,0,.126,0,.212,.038,.075);spike(grip,n===4?0x81edff:iron,[0,.139,0],[0,.139+len,.19],n===3?.158:.106)}
+  }
+ }
+ for(const [l,k,s] of legList){
+  if(kit.legs){box(l,metal10,s*.109,-.166,.09,.092,.17,.097);box(l,trim10,s*.111,-.14,.145,.069,.023,.014)}
+  if(kit.feet){box(k,metal10,0,.115-L*.56,.165,.194,.078,.104);box(k,trim10,0,.135-L*.56,.219,.097,.021,.01)}
+ }
+ if(kit.charm)orb(body,trim10,0,.064,Math.max(.195,dep)+.085,.107,.107,.07);
+ if(!riding&&kit.back&&(kind===2||kind===1&&kit.back===8)){
+  const z=-dep-.118;
+  box(body,metal10,0,.323,z,.361,.482,.218);
+  if(kit.back===7)for(const s of sides){tube(body,iron,s*.175,.325,z-.076,.145,.462,.145);tube(body,trim10,s*.175,.099,z-.076,.117,.061,.117)}
+  else if(kind===1)rod(body,black,[.145,.53,z],[.145,.813,z],.018);
+  else tube(body,trim10,0,.342,z-.119,.244,.037,.244,1.57);
+  for(let j=0;j<3;j++)box(body,black,0,.166+j*.038,z-.122,.212,.018,.023)
+ }
  const h=speciesHeight(species),wide85=([1,1.105,.9][cfg.body]||1)*(race==="small"?.875:race==="orc"?1.09:1);
  root.scale.set(.914*wide85,.916*(dwarf?1:h),.918*Math.sqrt(wide85));
  head.scale.set(1/wide85,1/(dwarf?1:h),1/Math.sqrt(wide85));
@@ -1976,7 +2437,7 @@ function actor85(look,species,kind,three=false,riding=false){
    out.push({vs:tri,color:"#"+color.fromArray(cs,j).getHexString(),part,shade:1})
   }
  }
- return out
+ out.frame10=!!cfg.kit10;return out
 }
 const faces85=new Map();
 function characterMesh(a,species,kind,ride=false){
@@ -2054,8 +2515,20 @@ function makeAvatarMotion(epoch){
 function projectAvatar(mesh,angle,species,pose=null,svgShapes=true){
  const yaw=angle*Math.PI/180,pitch=12*Math.PI/180,CY=Math.cos(yaw),SY=Math.sin(yaw),CP=Math.cos(pitch),SP=Math.sin(pitch);
  const view=[SY*CP,SP,CY*CP],right=[CY,0,-SY],up=[-SY*SP,CP,-CY*SP];
- const light=V3.unit([-.46,.82,.62]),scale=pose?.ride?146:139,baseY=306;
- const project=v=>[120+scale*V3.dot(v,right),baseY-scale*V3.dot(v,up)];
+ const light=V3.unit([-.46,.82,.62]);
+ let scale=pose?.ride?146:139,baseY=306,center10=120;
+ if(mesh.frame10&&!pose?.ride){
+  let minX=0,maxX=0,top=0,bottom=0;
+  for(const face of mesh)for(const pt of face.vs){
+   const x=V3.dot(pt,right),y=V3.dot(pt,up);
+   minX=Math.min(x,minX);maxX=Math.max(x,maxX);top=Math.max(top,y);bottom=Math.min(bottom,y)
+  }
+  scale=Math.min(scale,222/(maxX-minX),314/(top-bottom));
+  center10=Math.min(231-maxX*scale,Math.max(9-minX*scale,120));
+  baseY=Math.min(329+bottom*scale,Math.max(11+top*scale,170+(top+bottom)*scale/2))
+ }
+
+ const project=v=>[center10+scale*V3.dot(v,right),baseY-scale*V3.dot(v,up)];
  const draw=[],height=speciesHeight(species),pivot=1.46*height,b=pose?.breath||0,
   ay=(pose?.yaw||0)*Math.PI/180,ap=(pose?.pitch||0)*Math.PI/180,cy=Math.cos(ay),sy=Math.sin(ay),cp=Math.cos(ap),sp=Math.sin(ap);
  const posePoint=(v,part)=>{
@@ -2228,7 +2701,7 @@ function bindLook(a,sp){
 }
 function wardrobe(savedDraft){
  const draft={...defaultLook(),...C.look,...savedDraft};setScreen("wardrobe",{draft});
- show(()=>`<div class="panel creator-panel"><div class="world-header"><div><p class="eyebrow">${T.n}</p><h2>Vestuário de ${C.name}</h2></div></div><p class="small">Aparência cosmética. Não altera atributos, poderes ou equipamento.</p><div class="creator-grid">${lookControls(draft,C.sp,null,"clothes")}<div class="preview-frame"><div id="avatar-preview">${avatar(draft,C.sp,{angle:previewAngle})}</div>${rotationControls()}<div class="preview-label"><strong>${esc(C.sp)}</strong><span id="preview-gender">${genderLabel(draft)}</span></div></div></div><div class="opts">${B("Salvar aparência",()=>{C.look=draft;map()})}${B("Cancelar",map,"alt")}</div></div>`);bindLook(draft,()=>C.sp);
+ show(()=>`<div class="panel creator-panel"><div class="world-header"><div><p class="eyebrow">${T.n}</p><h2>Vestuário de ${C.name}</h2></div></div><p class="small">Edite a roupa-base. As peças equipadas voltam a aparecer ao sair do vestuário.</p><div class="creator-grid">${lookControls(draft,C.sp,null,"clothes")}<div class="preview-frame"><div id="avatar-preview">${avatar(draft,C.sp,{angle:previewAngle})}</div>${rotationControls()}<div class="preview-label"><strong>${esc(C.sp)}</strong><span id="preview-gender">${genderLabel(draft)}</span></div></div></div><div class="opts">${B("Salvar aparência",()=>{C.look=draft;map()})}${B("Cancelar",map,"alt")}</div></div>`);bindLook(draft,()=>C.sp);
 }
 
 /* ===== Início, criação e progressão ===== */
@@ -2263,20 +2736,20 @@ function create(){
 // Etapa 7. As duas vitrines usam a mesma transação e o mesmo limite de carga.
 function purchase7(k,level){
  migrate45();
- if(!PRC[level]||C[k]===level||C.m<PRC[level]||!fits(3))return false;
+ if(!Number.isInteger(level)||level<1||level>4||C[k]===level||C.m<gear103(k,level).preco||!fits(3))return false;
  const next=makeGear(k,level);
- takeOff(k);setGear(k,next);C.m-=PRC[level];return true
+ takeOff(k);setGear(k,next);C.m-=gear103(k,level).preco;return true
 }
 function repair7(item,dur){
  // Cada bloco de 20 custa uma unidade, até metade do preço de reposição.
- return Math.min(Math.ceil((100-dur)/20),Math.floor(PRC[+item.effect.slice(1)]/2))
+ return Math.min(Math.ceil((100-dur)/20),Math.floor((modular10(item)?price10(item):key103(item.effect).preco)/2))
 }
-function prep(next){migrate45();setScreen("prep",{next:next===town?"town":"map"});show(()=>{const pp=C.pp>0,go=f=>()=>{f();prep(next)},sh=(a,key)=>a.map((n,i)=>`<div class="pr"><span>${n} · +${i+1}</span>${B(C[key]===i+1?"Equipado":!fits(3)?"Sem espaço":`${PRC[i+1]} moedas`,go(()=>purchase7(key,i+1)),"alt",!fits(3)||C.m<PRC[i+1]||C[key]===i+1)}</div>`).join("");
+function prep(next){migrate45();setScreen("prep",{next:next===town?"town":"map"});show(()=>{const pp=C.pp>0,go=f=>()=>{f();prep(next)},sh=(a,key)=>a.map((n,i)=>`<div class="pr"><span>${n} · +${gear103(key,i+1).bonus}</span>${B(C[key]===i+1?"Equipado":!fits(3)?"Sem espaço":`${gear103(key,i+1).preco} moedas`,go(()=>purchase7(key,i+1)),"alt",!fits(3)||C.m<gear103(key,i+1).preco||C[key]===i+1)}</div>`).join("");
  return `<div class="panel"><h2>Pontos de Progressão: ${C.pp}</h2><p class="small">1 PP vale +1 perícia (máx. 4), +1 PV, +1 PE, +8 moedas ou 1 Poder.</p>
  <div class="opts">${B("+1 PV",go(()=>{C.pp--;C.mpv++;C.pv++}),"alt",!pp)}${B("+1 PE",go(()=>{C.pp--;C.mpe++;C.pe++}),"alt",!pp)}${B("+8 moedas",go(()=>{C.pp--;C.m+=8}),"alt",!pp)}${T.sk.map(k=>B(`${k} +${sk(k)+1}`,go(()=>{C.pp--;C.sk[k]=sk(k)+1}),"alt",!pp||sk(k)>=4)).join("")}</div>
  ${pp?`<details><summary>Poderes (1 PP cada)</summary><div class="pr"><span><b>Ataque Especial</b> <span class="small">+3 de ataque por 1 PE. Características:</span><div class="chips">${Object.keys(MC).map(k=>`<label class="chip"><input type="checkbox" name="m" value="${k}"> ${MC[k][0]} (+${MC[k][1]} PE)</label>`).join("")}</div></div>${B("1 PP",go(()=>{const m=[...document.querySelectorAll("[name=m]:checked")].map(e=>e.value);C.pp--;C.pw.push({k:"ataque",n:"Ataque Especial"+m.map(x=>" "+MC[x][0]).join(""),m})}),"alt")}</div>
  ${Object.keys(PW).filter(k=>!has(k)).map(k=>`<div class="pr"><span><b>${PW[k][0]}</b> <span class="small">${PW[k][1]}</span></span>${B("1 PP",go(()=>{C.pp--;C.pw.push({k})}),"alt")}</div>`).join("")}</details>`:""}</div>
- <div class="panel"><h2>Loja · ${C.m} moedas</h2><p class="small">Cada equipamento pesa 3. A compra equipa o novo item e guarda o anterior com a mesma integridade. Carga livre de ${Math.max(0,maxLoad()-carryWeight()).toFixed(1)}. Preços por bônus · +1 = 4, +2 = 6, +3 = 12, +4 = 20 moedas.</p><details open><summary>Armas</summary>${sh(T.wp,"wp")}</details><details><summary>Proteções</summary>${sh(T.ar,"ar")}</details></div><p>${B("Seguir adiante",next)}</p>`})}
+ <div class="panel"><h2>Loja · ${C.m} moedas</h2><p class="small">Armas e proteções pesam 3 cada. A compra equipa o novo item e guarda o anterior com a mesma integridade. Carga livre de ${Math.max(0,maxLoad()-carryWeight()).toFixed(1)}.</p><details open><summary>Armas</summary>${sh(T.wp,"wp")}</details><details><summary>Proteções</summary>${sh(T.ar,"ar")}</details>${rack10(go)}</div><p>${B("Seguir adiante",next)}</p>`})}
 
 /* ===== Mapa ===== */
 /* ===== Mundo em hexágonos low-poly ===== */
@@ -2611,7 +3084,7 @@ function resolve6(k,e,skip=false){
  case "drain":result="−"+adjust("prov",-2)+" "+T.prov;break;
  case "hurt":case "extreme":result="−"+adjust("pv",code==="hurt"?-2:-4)+" PV";break;
  case "wear":{const key=gearDur("ar")?"ar":gearDur("wp")?"wp":null;
- if(key){const before=gearDur(key);wearGear(key,10);result=(key==="ar"?"Proteção":"Arma")+" · "+before+"% → "+gearDur(key)+"%"}
+ if(key){const before=gearDur(key);wearGear(key,combat103.desgasteEvento);result=(key==="ar"?"Proteção":"Arma")+" · "+before+"% → "+gearDur(key)+"%"}
  else result="−"+adjust("pv",-1)+" PV";break}
  case "clue":(C.clues??=[]).push({source:e.title+" · "+k,text:e.clue});result=e.clue;break;
  default:enemy=code.slice(6);result="Você atraiu a atenção de "+enemy+".";
@@ -2853,7 +3326,7 @@ function townWall(x,y,w,d,k,p,h=20){
  return s;
 }
 function seatedTraveler(kind){
- const a=C.look||defaultLook(),h=speciesHeight(C.sp);
+ const a=outfit10(),h=speciesHeight(C.sp);
  const art=avatar(a,C.sp,{fragment:true,angle:[-68,-52,-12][kind],pose:{ride:true,yaw:[22,18,4][kind]}});
  const scale=[.302,.249,.321][kind],x=[-9,-7,0][kind],y=[-73,-28,-40][kind];
  const ty=y-scale*(306-146*1.45*h*.978);
@@ -2961,7 +3434,7 @@ function settlementScene(layout){
  // Character and personal travel vehicle remain at the entrance, not inside the buildings.
  const vp=townIso(k===2?255:225,k===2?435:445),pp=townIso(k===1?177:k===2?166:181,458);
  const vehicle=`<g transform="translate(${vp[0]} ${vp[1]+(k===0?15:k===1?4:0)}) scale(${k===0?.48:k===1?.6:.89})" aria-hidden="true">${townVehicle(k).replaceAll("canopy-cut","garage-canopy").replaceAll("opala-window","garage-glass")}</g>`;
- const hero=`<g transform="translate(${pp[0]-19} ${pp[1]-58}) scale(.17)" aria-hidden="true">${avatar(C.look||defaultLook(),C.sp,{fragment:true,angle:20})}</g>`;
+ const hero=`<g transform="translate(${pp[0]-19} ${pp[1]-58}) scale(.17)" aria-hidden="true">${avatar(outfit10(),C.sp,{fragment:true,angle:20})}</g>`;
  add(840,vehicle+hero+`<g pointer-events="none"><rect x="${pp[0]-45}" y="${pp[1]-73}" width="90" height="18" rx="5" fill="#0c1019e8" stroke="${p.trim}" stroke-width=".75"/><text x="${pp[0]}" y="${pp[1]-60.5}" font-size="10" font-weight="700" text-anchor="middle" fill="#fcfaf1">Você</text></g>`);
  const sky=k===2?[...Array(37)].map(()=>`<circle cx="${Math.round(rng()*970)}" cy="${Math.round(rng()*590)}" r="${rng()<.2?1.6:.7}" fill="#bce5ff" opacity="${(.25+rng()*.5).toFixed(2)}"/>`).join(""):"";
  return `<svg class="settlement-map" viewBox="0 0 970 588" role="group" aria-label="Cenário de ${esc(cur().nm)}. Selecione um edifício." xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="town-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky}"/><stop offset="1" stop-color="${tone(p.sky,.55)}"/></linearGradient></defs><rect width="970" height="588" fill="url(#town-sky)"/>${sky}<ellipse cx="485" cy="422" rx="435" ry="130" fill="#050b1366"/>${ground}${props.sort((a,b)=>a.depth-b.depth).map(o=>o.html).join("")}</svg>`
@@ -3135,29 +3608,29 @@ function townService(v,key,dialogue){
  if(key==="gear"){
   migrate45();
   const list=(items,attr,desc)=>items.map((name,i)=>{
-   const level=i+1,cost=PRC[level],owned=C[attr]===level;
-   return action(name,desc+" +"+level+" · 3 carga"+(C[attr]?" · guarda o anterior":""),owned?"Equipado":!fits(3)?"Sem espaço":cost+" moedas",()=>{
+   const level=i+1,cost=gear103(attr,level).preco,owned=C[attr]===level;
+   return action(name,desc+" +"+gear103(attr,level).bonus+" · 3 carga"+(C[attr]?" · guarda o anterior":""),owned?"Equipado":!fits(3)?"Sem espaço":cost+" moedas",()=>{
     if(purchase7(attr,level))return name+" equipado."
    },owned||!fits(3)||C.m<cost)
   }).join("");
-  const repairs=["wp","ar"].filter(k=>C[k]).map(k=>({key:k,item:C.slots[k]})).concat(C.items.filter(gearKey).map(item=>({item})));
+  const repairs=["wp","ar"].filter(k=>C[k]).map(k=>({key:k,item:C.slots[k]})).concat([...worn10(),...C.items.filter(i=>gearKey(i)||modular10(i))].map(item=>({item})));
   const repairRows=repairs.map(({key,item})=>{
    const dur=key?gearDur(key):item.dur,full=repair7(item,dur),parts=Math.min(C.parts||0,full),cost=full-parts;
-   return action("Reparar "+esc(item.name),dur+"% · "+(key?"Em uso":"Na mochila")+(parts?" · "+parts+" peça(s)":""),
+   return action("Reparar "+esc(item.name),dur+"% · "+(key||worn10().includes(item)?"Em uso":"Na mochila")+(parts?" · "+parts+" peça(s)":""),
     !full?"Íntegro":cost?cost+" moedas":"Usar peças",()=>{
     if(!full||C.m<cost||(C.parts||0)<parts)return;
     C.parts=(C.parts||0)-parts;C.m-=cost;item.dur=100;if(key)C[key+"Dur"]=100;return item.name+" restaurado a 100%."
    },!full||C.m<cost)
   }).join("");
   const sales=C.items.map((item,i)=>{
-   const value=gearKey(item)?Math.max(1,Math.floor(PRC[+item.effect[1]]*item.dur/250)):Math.max(1,item.rarity||1);
-   return action(esc(item.name),"Vender uma unidade"+(gearKey(item)?" · "+item.dur+"%":""),"+"+value+" moedas",()=>{
+   const value=modular10(item)?Math.max(1,Math.floor(price10(item)*item.dur/200)):gearKey(item)?Math.max(1,Math.floor(key103(item.effect).preco*item.dur/250)):Math.max(1,item.rarity||1);
+   return action(esc(item.name),"Vender uma unidade"+(gearKey(item)||modular10(item)?" · "+item.dur+"%":""),"+"+value+" moedas",()=>{
     if(C.items[i]!==item)return;
     if(--item.qty<=0)C.items.splice(i,1);C.m+=value;return "Venda concluída · +"+value+" moedas."
    })
   }).join("");
   const terms=["ferreiro e bancada de manutenção","armeiro e oficina de caça","mecânico e estação de manutenção"][Math.max(0,TH.indexOf(T))];
-  return `<div class="venue-service-shop"><p class="small">${terms}. Reparo total por 1 moeda a cada 20 pontos ou fração, até metade do preço de compra. Cada peça abate 1 moeda. Peças disponíveis: ${C.parts||0}.</p>${sales?`<details><summary>Vender itens guardados</summary>${sales}</details>`:""}${repairRows?`<details open><summary>Reparos e manutenção</summary>${repairRows}</details>`:""}<details open><summary>${qicon(hudPresentation().weapon)} Armas</summary>${list(T.wp,"wp","Ataque")}</details><details open><summary>${qicon("shield")} Proteções</summary>${list(T.ar,"ar","Defesa")}</details></div>`
+  return `<div class="venue-service-shop"><p class="small">${terms}. Reparo total por 1 moeda a cada 20 pontos ou fração, até metade do preço de compra. Cada peça abate 1 moeda. Peças disponíveis: ${C.parts||0}.</p>${sales?`<details><summary>Vender itens guardados</summary>${sales}</details>`:""}${repairRows?`<details open><summary>Reparos e manutenção</summary>${repairRows}</details>`:""}<details open><summary>${qicon(hudPresentation().weapon)} Armas</summary>${list(T.wp,"wp","Ataque")}</details><details open><summary>${qicon("shield")} Proteções</summary>${list(T.ar,"ar","Defesa")}</details>${rack10(null,action)}</div>`
  }
  return "";
 }
@@ -3607,7 +4080,7 @@ function paths9(a,limit){
  return [...map.values()]
 }
 function aim9(i,sp,from=F.q.p){
- const q=F.q,u=q.u[i],f=F.foes[i],k=activeWeapon(),range=sp?8:([[1.9,2.1,2.7,3.4,2.7],[1.9,2.7,5,5.5,2.1],[1.9,7,10,7.5,9]][townKind()][k]||1.9)+(F.boss?.4:0);
+ const q=F.q,u=q.u[i],f=F.foes[i],k=activeWeapon(),range=sp?combat103.especial:(k?gear103("wp",k).alcance:combat103.punhos)+(F.boss?combat103.extraChefe:0);
  const d=dist9(from,u),cv=cover9(from,u),back=Math.cos(face9(u,from)-u.yaw)<-.52;
  const plus=(q.ambush?2:back?1:0)-(q.p.fx.jam?2:0),def=f.d+(cv===1?2:0);
  const why=f.hp<=0?"Alvo abatido":cv===2?"Visão bloqueada":d>range?"Fora de alcance":q.ef+(sp?spc(sp):0)>C.pe?"PE insuficiente":"";
@@ -3650,7 +4123,7 @@ function strike9(){
  if(f.f.includes("ped"))d=Math.max(0,d-2);
  if(f.f.includes("pf")&&r.a===6)d*=2;
  const k=activeWeapon(),hits=[];
- if(wearGear("wp",2))lg("Sua arma quebrou. Repare-a para recuperar o bônus.","no");
+ if(k&&wearGear("wp",gear103("wp",k).desgaste))lg("Sua arma quebrou. Repare-a para recuperar o bônus.","no");
  function deal(j,n){
   const foe=F.foes[j],u=q.u[j];hitF(foe,n);
   if(n&&sp?.m.includes("par"))u.fx.par=1;
@@ -3751,7 +4224,8 @@ function finish9(){
  if(q.p.fx.par||q.p.fx.stun)F.skip=1;
  tick9(q.p);const dmg=q.total;
  F.shield=F.dodge=0;q.guard=false;q.phase="";q.visual=null;
- if(q.armor&&dmg&&C.ar&&wearGear("ar",Math.min(8,2+dmg)))lg("Proteção quebrada. Repare-a para recuperar a defesa.","no");
+ if(dmg)wear10();
+ if(q.armor&&dmg&&C.ar&&wearGear("ar",Math.min(gear103("ar",C.ar).desgasteMax,gear103("ar",C.ar).desgasteBase+dmg)))lg("Proteção quebrada. Repare-a para recuperar a defesa.","no");
  if(dmg>=C.pv&&dmg&&((C.ar&&gearDur("ar")>0)||(C.wp&&gearDur("wp")>0))){F.pend=dmg;return fui()}
  hurt(dmg)
 }
@@ -3762,7 +4236,7 @@ function toP(){
  fui()
 }
 function eTurn(){
- if(!F||F.pend||can9()||gameScreen?.type!=="fight"||$("#quest-dialog").open)return;
+ if(!F||F.pend||can9()||gameScreen?.type!=="fight"||pausedUX())return;
  clearEnemy();const q=F.q;switch(q.phase){
  case "strike":return strike9();
  case "after":return F.foes.every(f=>f.hp<=0)?victory():endP();
@@ -3773,7 +4247,7 @@ function eTurn(){
  }
 }
 function scheduleEnemy(){
- clearEnemy();if(!F?.q||gameScreen?.type!=="fight"||F.pend||$("#quest-dialog").open||(!F.q.phase&&F.t!=="e"))return;
+ clearEnemy();if(!F?.q||gameScreen?.type!=="fight"||F.pend||pausedUX()||(!F.q.phase&&F.t!=="e"))return;
  const turn=F,phase=F.q.phase;
  enemyTimer=setTimeout(()=>{if(F===turn&&F.q.phase===phase)eTurn()},F.q.delay||320)
 }
@@ -4256,11 +4730,11 @@ const D3=(()=>{
   const steerTouch=e=>{if(touchPointer!==e.pointerId)return;const r=touchPad.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=r.width*.34,len=Math.hypot(dx,dy),k=len>max?max/len:1,px=dx*k,py=dy*k;touchX=px/max;touchZ=py/max;touchKnob.style.transform=`translate(${px}px,${py}px)`};
   touchPad.addEventListener("pointerdown",e=>{e.preventDefault();touchPointer=e.pointerId;touchPad.setPointerCapture?.(e.pointerId);steerTouch(e)});touchPad.addEventListener("pointermove",steerTouch);touchPad.addEventListener("pointerup",resetTouch);touchPad.addEventListener("pointercancel",resetTouch);touchPad.addEventListener("lostpointercapture",resetTouch);
   const interact=document.createElement("button");interact.type="button";interact.className="touch-use7";interact.textContent="Interagir";
- interact.onclick=()=>{if(!F&&D&&!D.cross&&!$("#quest-dialog").open)use()};
+ interact.onclick=()=>{if(!F&&D&&!D.cross&&!pausedUX())use()};
  el.append(cv,tip,mini,badge,touchPad,interact);cam=new THREE.PerspectiveCamera(48,1,.1,100);
   const move=e=>{const r=cv.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2)};
   cv.addEventListener("pointermove",move);cv.addEventListener("pointerdown",e=>{move(e);cv.focus({preventScroll:true});attack()});
-  addEventListener("keydown",e=>{if(!el.isConnected||$("#quest-dialog").open||$(".pane91:not([hidden])")||$(".hud.visible91")||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey)return;
+  addEventListener("keydown",e=>{if(!el.isConnected||pausedUX()||$(".pane91:not([hidden])")||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey)return;
    if(F){
     if(can9()&&!e.repeat){
      if(e.code==="Escape")mode9("");
@@ -4277,11 +4751,12 @@ const D3=(()=>{
  const say=t=>{msg=t;msgUntil=performance.now()+2200};
  /* Armas: r = alcance, cd = recarga em segundos. f punhos, s pequena, m média, g grande, t tiro */
  const m_=(t,r,cd,ms,hitAt,x)=>({t,r,cd,ms,hitAt,...x}),
-  FIST=m_("f",1.9,.5,360,.45),SMALL=m_("s",2.1,.55,360,.45),MED=m_("m",2.7,.9,540,.45),BIG=m_("g",3.4,1.5,880,.56),
+  FIST=m_("f",combat103.punhos,.5,360,.45),SMALL=m_("s",2.1,.55,360,.45),MED=m_("m",2.7,.9,540,.45),BIG=m_("g",3.4,1.5,880,.56),
   gun=(r,cd,x)=>m_("t",r,cd,x.n>1&&!x.spread?680:440,.3,x);
  const ARSENAL=[[SMALL,MED,BIG,MED],
   [MED,gun(5,1.4,{n:5,spread:.3,c:0xf4f7ff,len:.55}),gun(5.5,1.7,{n:7,spread:.36,c:0xffd76a,len:.6}),SMALL],
   [gun(7,.6,{n:1,c:0xff4d5e,len:.28}),gun(10,1.2,{n:1,c:0x5ff2ff,len:.62,ball:.14}),gun(7.5,1.6,{n:5,c:0xffc04d,len:.68}),gun(9,2.4,{n:1,c:0xb58cff,len:.75,ball:.3})]];
+ ARSENAL.forEach((line,c)=>line.forEach((a,i)=>line[i]={...a,r:key103("A"+(i+1),c).alcance}));
  const weapon=()=>activeWeapon()?ARSENAL[Math.max(0,TH.indexOf(T))][activeWeapon()-1]||MED:FIST;
  const weaponName=()=>activeWeapon()?(C.slots?.wp?.name||T.wp[activeWeapon()-1]):"Punhos";
  const shots=[];let ready=0;
@@ -4298,7 +4773,7 @@ const D3=(()=>{
   for(const f of faces){col.set(f.color).multiplyScalar(f.shade??1);for(let i=1;i<f.vs.length-1;i++)for(const v of [f.vs[0],f.vs[i],f.vs[i+1]]){p.push(v[0]-o[0],v[1]-o[1],v[2]-o[2]);c.push(col.r,col.g,col.b)}}
   const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(p,3));g.setAttribute("color",new THREE.Float32BufferAttribute(c,3));g.computeVertexNormals();return g}
  function person(species){
-  const {model:body,mat:skinMat,armR,armL,legR,legL}=actor85(C.look||defaultLook(),species,townKind(),true);
+  const {model:body,mat:skinMat,armR,armL,legR,legL}=actor85(outfit10(),species,townKind(),true);
   const bodyH=speciesHeight(species),root=new THREE.Group();root.add(body);body.scale.setScalar(1.12);
   const arm=weapon(),th=Math.max(0,TH.indexOf(T)),held=new THREE.Group(),muzzle=new THREE.Object3D();held.position.set(0,-armR.len+.07,.02);armR.b.add(held);
   if(arm.t==="t"){ // cano ao longo do antebraço: aponta para a frente quando o braço sobe
@@ -4306,16 +4781,16 @@ const D3=(()=>{
    for(const x of arm.spread?[-.03,.03]:[0])add(held,box(.05,l*.8,.05),0xa2aeb1,x,-l*.75,.09);
    add(held,box(.04,l*.5,.04),arm.c,0,-l*.45,.14);muzzle.position.set(0,-l*1.15,.09);
   }else if(activeWeapon()){
-   const big=arm===BIG,small=arm===SMALL,staff=th===1&&activeWeapon()===1,magic=activeWeapon()===4,l=big?1.15:small?.34:staff?.95:.68;
+   const big=arm.t==="g",small=arm.t==="s",staff=th===1&&activeWeapon()===1,magic=activeWeapon()===4,l=big?1.15:small?.34:staff?.95:.68;
    add(held,box(.05,.05,big?.34:.16),0x654835,0,0,big?-.08:0);if(!staff)add(held,box(big?.34:small?.13:.2,.05,.04),0xc9a45a,0,0,.1);
    add(held,box(staff?.075:big?.11:small?.045:.055,staff?.075:.022,l),magic?0x8fe9ff:staff?0x6d747c:0xd9dde6,0,0,.11+l/2);
   }
   held.add(muzzle);
   const ring=new THREE.Mesh(new THREE.RingGeometry(arm.r-.05,arm.r,64),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false}));
   ring.rotation.x=-Math.PI/2;ring.position.y=.02;root.add(ring);
-  const trail=new THREE.Mesh(new THREE.RingGeometry(arm===BIG?.8:.65,arm===BIG?1.8:arm===MED?1.3:.9,16,1,0,Math.PI*.95),new THREE.MeshBasicMaterial({color:0xfff3c4,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
+  const trail=new THREE.Mesh(new THREE.RingGeometry(arm.t==="g"?.8:.65,arm.t==="g"?1.8:arm.t==="m"?1.3:.9,16,1,0,Math.PI*.95),new THREE.MeshBasicMaterial({color:0xfff3c4,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
   trail.rotation.x=Math.PI/2;trail.position.y=1.05*bodyH;root.add(trail);
-  root.userData={ring,muzzle,wp:activeWeapon(),body,armR,armL,legR,legL,trail,mat:skinMat,phase:0,walk:0,hurt:0};return root}
+  root.userData={ring,muzzle,style10:sig10(),wp:activeWeapon(),body,armR,armL,legR,legL,trail,mat:skinMat,phase:0,walk:0,hurt:0};return root}
  const ease=(a,b,k)=>{const t=Math.max(0,Math.min(1,(k-a)/(b-a)));return t*t*(3-2*t)};
  const turn=(o,to,k)=>{o.rotation.y+=Math.atan2(Math.sin(to-o.rotation.y),Math.cos(to-o.rotation.y))*Math.min(1,k)};
  function pose(t,dt,moving){
@@ -4484,7 +4959,7 @@ const D3=(()=>{
  function watch(m,t,dt,moving){
  const g=D.cur,p=hero.position,f=m.f;
  if(f.hp<=0)return;
- if(g.sneak&&!F&&!D.cross&&!act&&!$("#quest-dialog").open){
+ if(g.sneak&&!F&&!D.cross&&!act&&!pausedUX()){
  const dx=p.x-m.position.x,dz=p.z-m.position.z,dist=Math.hypot(dx,dz);
  const view=(dx*Math.sin(m.rotation.y)+dz*Math.cos(m.rotation.y))/Math.max(.01,dist);
  const range=(D.low?3.8:6.6)*(moodLights[0]?.intensity*.26+.74);
@@ -4660,7 +5135,7 @@ function build(g,keep){
   if(g.tr)loot.push(["tr",scene.children[startLoot],spots.at(-1)]);
   const pos=D.pos?new THREE.Vector3(D.pos.x,0,D.pos.z):new THREE.Vector3(0,0,H2-1.5);
   const name=C.sp||"Humano";
-  const key=JSON.stringify([TH.indexOf(T),name,C.look,activeWeapon()]);if(!hero||key!==heroKey){hero=person(name);heroKey=key}
+  const key=JSON.stringify([TH.indexOf(T),name,outfit10()]);if(!hero||key!==heroKey){hero=person(name);heroKey=key}
   if(!keep){act=null;ready=0}for(const b of shots)b.m.visible=false;shots.length=0;hero.position.copy(pos);hero.rotation.y=D.pos?.yaw??Math.PI;scene.add(hero);D.pos={x:pos.x,z:pos.z,yaw:hero.rotation.y};
   const old=keep?foes.map(m=>m.position):[];foes.length=0;
   g.foes.forEach((f,i)=>{const m=monster(f,g.boss,i);const n=g.foes.length;
@@ -4793,7 +5268,7 @@ function build(g,keep){
   const q=F.q,v=q.visual;
   slot.replaceChildren(el);mini.style.visibility="hidden";el.classList.remove("touch-enabled");
   cleanup9();layer9=new THREE.Group();scene.add(layer9);
-  if(hero.userData.wp!==activeWeapon()){
+  if(hero.userData.style10!==sig10()){
    scene.remove(hero);hero=person(C.sp);heroKey="";scene.add(hero)
   }
   const t=performance.now();
@@ -4835,7 +5310,7 @@ function build(g,keep){
   if(!raf)raf=requestAnimationFrame(loop)
  }
  function input9(){
-  if(!can9()||$("#quest-dialog").open)return;
+  if(!can9()||pausedUX())return;
   const w=el.clientWidth,h=el.clientHeight;
   if(!w||!h||!battleCam91)return;
   ray.setFromCamera(mouse,camera91(w,h));
@@ -4880,7 +5355,7 @@ function build(g,keep){
   const g=D?.cur,now=performance.now();if(!g||act||D.cross||now<ready)return;ray.setFromCamera(mouse,cam);
   if(F&&(F.t!=="p"||F.pend))return say("Espere o seu turno.");
   const w=weapon(),live=foes.filter(m=>m.f.hp>0),hit=live.find(m=>ray.intersectObject(m,true).length)||live.find(m=>m.position.distanceTo(aim)<1.2);
-  const to=(hit?hit.position:aim).clone(),far=hit&&Math.hypot(to.x-hero.position.x,to.z-hero.position.z)>w.r+(g.boss?.4:0);
+  const to=(hit?hit.position:aim).clone(),far=hit&&Math.hypot(to.x-hero.position.x,to.z-hero.position.z)>w.r+(g.boss?combat103.extraChefe:0);
   if(hit&&!sight(hero.position,hit.position))return say("Alvo atrás de um obstáculo.");
   if(hit&&!far&&gameScreen.type==="dungeon")return surprise(g,hit.f);
   ready=now+w.cd*1000;
@@ -4892,15 +5367,15 @@ function build(g,keep){
   if(!el.isConnected||(!D&&!F)){raf=0;return}
   raf=requestAnimationFrame(loop);const dt=Math.min(.05,(t-loop.t)/1000||0);loop.t=t;
   const w=el.clientWidth,h=el.clientHeight;if(cv.width!==w||cv.height!==h){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
-  if(F&&gameScreen.type==="fight"){if(!$("#quest-dialog").open)frame9(t,dt,w,h);return}
+  if(F&&gameScreen.type==="fight"){if(!pausedUX())frame9(t,dt,w,h);return}
   if(gameScreen.type==="finish"){
    for(const m of foes)animate8(m,t,dt,0);
    R.render(scene,cam);
    if(foes.every(m=>!m.visible)){el.remove();return}return
   }
   let x=(keys.KeyD?1:0)-(keys.KeyA?1:0)+touchX,z=(keys.KeyS?1:0)-(keys.KeyW?1:0)+touchZ;const mag=Math.hypot(x,z);if(mag>1){x/=mag;z/=mag}const p=hero.position;
-  const moving=!!(x||z)&&!act&&!$("#quest-dialog").open;
-  if($("#quest-dialog").open||el.closest?.(".raised91")||document.body.querySelector?.(".hud.visible91"))return;
+  const moving=!!(x||z)&&!act&&!pausedUX();
+  if(pausedUX()||el.closest?.(".raised91"))return;
   if(D.prompt){say(D.prompt);D.prompt=""}
   if(D.cross&&!el.dataset.crossing){el.dataset.crossing="1";for(const b of document.querySelectorAll("#app .panel [data-i]"))b.disabled=true}else if(!D.cross)delete el.dataset.crossing;
   marker.visible=D.target!=null&&!!D.cur.doors[D.target]&&!F&&!D.cross;
@@ -4958,7 +5433,7 @@ function build(g,keep){
   if(sig?.g===g){
    for(const [k,item,spot] of loot)if(!g[k]&&item.visible){item.visible=false;const i=spots.indexOf(spot);if(i>=0)spots.splice(i,1)}
   }
-  const next=[g.change5?.result,g.event?.kind,g.event?.resolved,localLosses().length,D.visit,g.doors.map(d=>(d.to?1:0)+""+(d.lk?1:0)).join(),g.foes.length].join("|");
+  const next=[sig10(),g.change5?.result,g.event?.kind,g.event?.resolved,localLosses().length,D.visit,g.doors.map(d=>(d.to?1:0)+""+(d.lk?1:0)).join(),g.foes.length].join("|");
   if(sig?.g!==g||sig.v!==next||["b","m","tr"].some(k=>g[k]&&!loot.some(a=>a[0]===k&&a[1].visible))){build(g,sig?.g===g);sig={g,v:next};lastPv=C.pv}
   if(!raf)raf=requestAnimationFrame(loop);
  };
@@ -4991,7 +5466,7 @@ function updateGameHeader(){
   document.body.style.setProperty("--game-art",`url('${CAMPAIGN_ART[campaignIndex]}')`);
   document.body.style.setProperty("--dungeon-art",`url('${DUNGEON_ART[campaignIndex]}')`);
  }
- $("#game-header").hidden=false;
+ navUX();$("#game-header").hidden=false;
  $("#game-campaign").textContent=TH[campaignIndex].n;
  $("#game-section").textContent=SCREEN_LABELS[gameScreen?.type]||"";
  const touchToggle=$("#dungeon-touch-toggle");
@@ -5184,6 +5659,61 @@ $("#home-button").innerHTML=HOME_ICON+'<span class="action-text">Início</span>'
 $("#save-button").onclick=saveGame;$("#home-button").onclick=()=>requestHome("home");
 $("#dungeon-touch-toggle").onclick=()=>{dungeonTouchEnabled=!dungeonTouchEnabled;updateGameHeader();D3();const panel=$("#app .viewport91");if(panel){const scene=panel.querySelector("#maze-view");if(scene)scene.classList.add("scene91")}};
 $("#quest-dialog").addEventListener("cancel",event=>{event.preventDefault();if(dialogCancel)dialogCancel();else closeDialog(true)});
+
+let tabUX="";
+const bookUX=()=>$("#bookUX");
+const pausedUX=()=>$("#quest-dialog").open||bookUX().open;
+function navUX(){
+ const full=C&&!["creation","wardrobe"].includes(gameScreen?.type);
+ const p=hudPresentation();
+ const vital=(k,n,v,max,c)=>`<div class="vitUX ${c}" title="${n} • ${v} de ${max}" aria-label="${n} ${v} de ${max}">${qicon(k)}<div><b>${v}<small> / ${max}</small></b><i style="--v:${hudPercent(v,max)}%"></i></div></div>`;
+ const res=(k,n,v,low)=>`<div class="resUX ${low?"lowUX":""}" title="${n}" aria-label="${n} ${v}">${qicon(k)}<span><small>${n}</small>${v}</span></div>`;
+ const link=(k,n,key)=>`<button onclick="openUX('${n}')" title="${n} (${key})" aria-label="${n}">${qicon(k)}<span>${n}</span><kbd>${key}</kbd></button>`;
+ $("#game-header").dataset.full=full?"yes":"no";
+ $("#hudUX").innerHTML=full?`<div class="barsUX">${vital("heart","Vida",C.pv,C.mpv,"hpUX")}${vital("bolt","Energia",C.pe,C.mpe,"enUX")}</div><div class="goodsUX">${res("coin","Moedas",C.m,false)}${res(p.light,T.luz,C.luz,C.luz<=2)}${res(p.supply,T.prov,C.prov,C.prov<=3)}</div><div class="linksUX">${link(p.crest,"Personagem","C")}${link("pack","Inventário","I")}</div>`:"";
+}
+function closeUX(resume=true){
+ if(!bookUX().open)return;
+ bookUX().close();bookUX().replaceChildren();tabUX="";
+ if(resume&&gameScreen?.type==="fight")scheduleEnemy()
+}
+function openUX(tab){
+ if($("#quest-dialog").open||navMoving||D?.cross)return;
+ if((!C||document.body.dataset.view!=="game"||["creation","wardrobe"].includes(gameScreen.type)))return;
+ const box=bookUX();
+ if(!box.open){clearEnemy();}
+
+ tabUX=tab;
+ const p=hudPresentation();
+ const tabs=["Personagem","Inventário"].map(n=>`<button aria-pressed="${tab===n}" onclick="openUX('${n}')">${qicon(n==="Personagem"?p.crest:n==="Inventário"?"pack":"book")}${n}</button>`).join("");
+ const sceneActions=H,actions=[];
+ H=actions;
+ try{
+ box.innerHTML=`<div class="bookTopUX"><strong>C4<span>Quest</span></strong><nav>${tabs}</nav><button autofocus aria-label="Fechar" onclick="closeUX()">×</button></div><div class="bookBodyUX">${tab==="Personagem"?charUX():bagUX()}</div>`;
+ }finally{H=sceneActions}
+ box.querySelectorAll("[data-i]").forEach(b=>{const fn=actions[b.dataset.i];b.onclick=()=>{const back=tabUX==="Inventário"&&gameScreen.type!=="fight";const offset=box.scrollTop;closeUX(false);fn();if(back&&canPack()&&!pausedUX()){openUX("Inventário");box.scrollTop=offset}}});
+ box.setAttribute("aria-label",tab);if(!box.open)box.showModal();else box.querySelector("[aria-pressed=true]").focus();box.scrollTop=0
+}
+function charUX(){
+ yaw10=28;base10=false;
+ migrate45();const p=hudPresentation();
+ const stats=Object.keys(C.sk).filter(k=>tb(k)>0).sort((a,b)=>tb(b)-tb(a));
+ const gear=["wp","ar"].map((k,i)=>hudItem(i?"shield":p.weapon,C.slots[k]?.name||(i?"Sem proteção":"Sem arma"),C[k]?gearState(k):"Espaço livre",C[k]?"+"+bonus45(k):"")).join("");
+ return `<div class="sheetUX"><section class="heroUX"><div class="eyUX">${esc(C.sp)} · ${genderLabel(C.look)}</div><h2>${C.name}</h2><div>${C.cc}</div><div class="modelUX" id="figure10">${avatar(outfit10(),C.sp,{plain:true,angle:yaw10})}</div><nav class="spin10"><button aria-label="Girar à esquerda" onclick="spin10(-45)">↶</button><button id="toggle10" onclick="spin10(0)">Ver roupa-base</button><button aria-label="Girar à direita" onclick="spin10(45)">↷</button></nav>${gameScreen.type==="map"?B(qicon("shirt")+" Vestuário",wardrobe,"alt"):""}</section>
+ <div class="detailsUX"><div class="eyUX">${T.n}</div><h2>Personagem</h2><div class="valuesUX">${hudMetric(p.weapon,"Ataque","+"+at0())}${hudMetric("shield","Defesa",dv())}${hudMetric("progression","PP",C.pp)}</div>
+ <div class="sheetColsUX"><section><h3>Perícias</h3>${stats.map(k=>`<div class="hud-skill"><span>${esc(k)}</span><span class="hud-skill-rating"><span class="hud-skill-dots">${[0,1,2,3].map(i=>'<i class="'+(tb(k)>i?"on":"")+'"></i>').join("")}</span><b>+${tb(k)}</b></span></div>`).join("")||"Sem perícias"}<h3>Poderes</h3>${C.pw.map(x=>`<div class="hud-power">${qicon("spark")}${esc(x.k==="ataque"?x.n+" · "+spc(x)+" PE":PW[x.k]?.[0]||x.k)}</div>`).join("")||"<small>Nenhum poder aprendido.</small>"}</section><section><h3>Equipamento</h3>${gear}<button onclick="openUX('Inventário')">Gerenciar itens →</button></section></div>
+ ${slots10()}<div class="goalUX">${qicon("tower")} Masmorras concluídas <b>${W.won} / 3</b><progress max="3" value="${W.won}"></progress></div></div></div>`
+}
+function bagUX(){
+ const p=hudPresentation();
+ return `<div class="bagUX"><div class="eyUX">${C.name} · ${campaignItemTerms[campaignIndex].bag}</div><h2>Inventário</h2><div class="bagColsUX"><section><h3>Recursos</h3>${hudItem("coin","Moedas","Saldo",String(C.m))}${hudItem(p.light,T.luz,"Iluminação",String(C.luz))}${hudItem(p.supply,T.prov,"Viagem",String(C.prov))}${C.x?hudItem("key","Chave-mestra","Especial"):""}${D?.key?hudItem("key","Chave da masmorra","Especial"):""}<p>${!canPack()?"Consulta disponível. Aguarde uma pausa para usar itens.":F?"Usar ou trocar um item consome sua ação.":"Itens soltos permanecem no local."}</p></section><section><h3>Carga e equipamentos</h3>${renderInventory()}</section></div></div>`
+}
+bookUX().addEventListener("cancel",e=>{e.preventDefault();closeUX()});
+addEventListener("keydown",e=>{
+ if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||$("#quest-dialog").open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+ const n={KeyI:"Inventário",KeyC:"Personagem"}[e.code];
+ if(n){e.stopImmediatePropagation();e.preventDefault();if(tabUX===n)closeUX();else openUX(n)}
+},true);
 
 start();
 
